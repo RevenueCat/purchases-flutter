@@ -11,6 +11,10 @@
 ### 📦 Dependency Updates
 * Updates purchases-hybrid-common to 21.0.0 ([#58](https://github.com/RevenueCat/purchases-flutter_internal/pull/58)) via Antonio Pallares ([@ajpallares](https://github.com/ajpallares))
 
+## 11.0.6
+### 🔄 Other Changes
+* refactor(checkpoints): remove the native paywall presenter flag via Cesar de la Vega (@vegaro)
+
 ## 11.0.5
 ## RevenueCat SDK
 ### 🐞 Bugfixes
@@ -157,6 +161,35 @@ iOS paywalls no longer call `onPurchaseCompleted` for purchases completed by you
 ## RevenueCatUI SDK
 ### 🔄 Other Changes
 * Make the iOS purchase completed transaction non-optional (#1959) via Álvaro Brey (@AlvaroBrey)
+
+## 10.19.3
+## RevenueCat SDK
+### 🐞 Bugfixes
+* fix: Default entitlementVerificationMode to informational via Álvaro Brey (@AlvaroBrey)
+
+## 10.19.2
+## RevenueCat SDK
+### 📦 Dependency Updates
+* Updates purchases-hybrid-common to 19.17.3
+  * [Android 10.30.5](https://github.com/RevenueCat/purchases-android/releases/tag/10.30.5)
+  * [Android 10.30.4](https://github.com/RevenueCat/purchases-android/releases/tag/10.30.4)
+
+## 10.19.1
+## RevenueCat SDK
+### 📦 Dependency Updates
+* Updates purchases-hybrid-common to 19.17.2
+  * [Android 10.30.3](https://github.com/RevenueCat/purchases-android/releases/tag/10.30.3)
+  * [Android 10.30.2](https://github.com/RevenueCat/purchases-android/releases/tag/10.30.2)
+  * [Android 10.30.1](https://github.com/RevenueCat/purchases-android/releases/tag/10.30.1)
+* [RENOVATE] Update dependency revenuecat to v4.7.1 (#1996) via RevenueCat Git Bot (@RCGitBot)
+
+### 🔄 Other Changes
+* ci: stop storing Maestro test artifacts (#2036) via Rick (@rickvdl)
+* chore(deps): bump fastlane-plugin-revenuecat_internal from `996879c` to `52a8b95` (#2033) via dependabot[bot] (@dependabot[bot])
+* Restrict GitHub tokens to the jobs that need them (#2016) via Antonio Pallares (@ajpallares)
+* ci: limit the Lock Threads token to `issues: write` (#1999) via Álvaro Brey (@AlvaroBrey)
+* ci: lint GitHub Actions workflows with actionlint (#1997) via Álvaro Brey (@AlvaroBrey)
+* chore(deps): bump fastlane from 2.241.1 to 2.241.2 (#1994) via dependabot[bot] (@dependabot[bot])
 
 ## 10.19.0
 ## RevenueCat SDK
@@ -750,6 +783,15 @@ This release updates to Billing Library 8.3.0 with min SDK supported of Android 
 * Bump fastlane-plugin-revenuecat_internal from `ceecf91` to `894bb1b` (#1718) via dependabot[bot] (@dependabot[bot])
 * Bump addressable from 2.8.9 to 2.9.0 (#1715) via dependabot[bot] (@dependabot[bot])
 * Bump fastlane-plugin-revenuecat_internal from `6289be1` to `ceecf91` (#1713) via dependabot[bot] (@dependabot[bot])
+
+## 9.16.2
+## RevenueCat SDK
+### 🐞 Bugfixes
+* Fix iOS ignoring `automaticDeviceIdentifierCollectionEnabled` in `configure` (RevenueCat/purchases-hybrid-common#1956) via Álvaro Brey (@AlvaroBrey)
+### 📦 Dependency Updates
+* Updates purchases-hybrid-common to 17.55.2 (#1940) via Álvaro Brey (@AlvaroBrey)
+  * [Android 9.29.0](https://github.com/RevenueCat/purchases-android/releases/tag/9.29.0)
+  * [iOS 5.67.1](https://github.com/RevenueCat/purchases-ios/releases/tag/5.67.1)
 
 ## 9.16.1
 ## RevenueCat SDK
@@ -3348,6 +3390,10 @@ New types that wrap native types from Apple, Google and Amazon, and we cleaned u
 
 **Known issues:** Amazon support currently doesn't work correctly in the Live App Testing and production environments.
 The purchase modal will not show correctly for Amazon in these environments.
+
+## 3.10.1
+
+Update `purchases-ios` to [3.14.4](https://github.com/RevenueCat/purchases-ios/releases/tag/3.14.4)
 
 ## 3.10.0
 
