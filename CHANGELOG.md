@@ -1,3 +1,12 @@
+## 11.0.7
+## RevenueCat SDK
+### 📦 Dependency Updates
+* Update purchases-hybrid-common to 20.16.0.
+
+## 11.0.6
+### 🔄 Other Changes
+* refactor(checkpoints): remove the native paywall presenter flag via Cesar de la Vega (@vegaro)
+
 ## 11.0.5
 ## RevenueCat SDK
 ### 🐞 Bugfixes
