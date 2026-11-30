@@ -224,6 +224,7 @@ lane :update_hybrid_common do |options|
   native_ios_version = Fastlane::Helper::UpdateHybridsVersionsFileHelper.get_ios_version_for_hybrid_common_version(
     new_version_number, ENV["GITHUB_TOKEN"]
   )
+  root_folder = get_root_folder
 
   bump_phc_version(
     repo_name: internal_repo_name,
@@ -235,7 +236,7 @@ lane :update_hybrid_common do |options|
     enable_auto_merge: false,
     before_commit: lambda do
       %w[ios macos].each do |platform|
-        podfile = File.join(get_root_folder, "e2e-tests/CocoaPodsSmokeTest", platform, "Podfile")
+        podfile = File.join(root_folder, "e2e-tests/CocoaPodsSmokeTest", platform, "Podfile")
         contents = File.read(podfile)
         updated = contents.sub(/native_ios_version = '[^']+'/, "native_ios_version = '#{native_ios_version}'")
         next if updated == contents
