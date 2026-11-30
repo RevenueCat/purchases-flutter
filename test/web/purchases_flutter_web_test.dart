@@ -16,6 +16,7 @@ void main() {
 
   final calls = <String>[];
   String? requestedScriptUrl;
+  HTMLScriptElement? sdkScript;
 
   setUpAll(() {
     // The vendored web SDK isn't served in tests. Loads an empty script in its
@@ -25,6 +26,7 @@ void main() {
     head['append'] = ((HTMLScriptElement script) {
       requestedScriptUrl = script.getAttribute('src');
       script.src = 'data:text/javascript,';
+      sdkScript = script;
       append.callAsFunction(head, script);
     }).toJS;
     globalContext['PurchasesHybridMappings'] = JSObject()
@@ -55,6 +57,29 @@ void main() {
   test('setProxyURL forwards the URL to the web SDK', () async {
     await Purchases.setProxyURL('https://proxy.example.com');
 
+    expect(calls, ['setProxyUrl(https://proxy.example.com)']);
+  });
+
+  test('ignores further load and error events for the web SDK script',
+      () async {
+    await Purchases.setProxyURL('https://proxy.example.com');
+    calls.clear();
+
+    final uncaughtErrors = <String>[];
+    final onError = ((ErrorEvent event) {
+      uncaughtErrors.add(event.message);
+      event.preventDefault();
+    }).toJS;
+    window.addEventListener('error', onError);
+    addTearDown(() => window.removeEventListener('error', onError));
+
+    sdkScript!
+      ..dispatchEvent(Event('load'))
+      ..dispatchEvent(Event('error'));
+
+    expect(uncaughtErrors, isEmpty);
+
+    await Purchases.setProxyURL('https://proxy.example.com');
     expect(calls, ['setProxyUrl(https://proxy.example.com)']);
   });
 }
