@@ -55,23 +55,23 @@ version = "liberica-17.0.6+10"
 backend = "core:java"
 
 [tools.java."platforms.linux-arm64"]
-checksum = "sha1:3f35ee9fac9ab87b163333bc6c7802753730a680"
+checksum = "sha256:f798320517ad218fac7c0d1d76f9f774a17fd767b6d82057356b97c24f5878bf"
 url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-linux-aarch64.tar.gz"
 
 [tools.java."platforms.linux-x64"]
-checksum = "sha1:3921ead0629aa003b3ec3afad7557bbea397fb1e"
+checksum = "sha256:fa73afb4077120b6c5fe0a26585bac5b7ef6c9c84509d07601207a712a98ae7a"
 url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-linux-amd64.tar.gz"
 
 [tools.java."platforms.macos-arm64"]
-checksum = "sha1:2af64f6f557c6cbf96cac7022eba2c9779a6be7a"
+checksum = "sha256:cfc2b548e67a8d8912d37a2ee5ba142df7e4ba71c9c2eca5f1799a36a9b9b14e"
 url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-macos-aarch64.tar.gz"
 
 [tools.java."platforms.macos-x64"]
-checksum = "sha1:e78e899e7a6449751c5431d53a9cb9ed001da90d"
+checksum = "sha256:35a82e259d8f0fc88d4b7f18389a762bea727dee4bba66f54bfcb8956497bf0d"
 url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-macos-amd64.tar.gz"
 
 [tools.java."platforms.windows-x64"]
-checksum = "sha1:04397d865b19e2d4b8102f4070b6c7a946846d6a"
+checksum = "sha256:2a0dc4d1fd869f31fce3aa439b088250f0292ef88ed7a494b0e3ec97ae64da52"
 url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-windows-amd64.zip"
 
 [[tools.ruby]]
