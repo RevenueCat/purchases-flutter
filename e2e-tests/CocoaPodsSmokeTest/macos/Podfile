@@ -11,8 +11,8 @@ require File.join(flutter_root, 'packages/flutter_tools/bin/podhelper')
 flutter_macos_podfile_setup
 
 # Keep these pins in sync with the plugin's PHC requirement.
-phc_version = '21.0.0'
-native_ios_version = '5.103.2'
+phc_version = '21.2.0'
+native_ios_version = '5.105.0'
 
 target 'Runner' do
   pod 'RevenueCat', :git => 'https://github.com/RevenueCat/purchases-ios.git', :tag => native_ios_version
