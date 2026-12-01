@@ -1,4 +1,5 @@
 import '../purchases_flutter.dart';
+import '../src/explicit_automatic_device_identifier_collection_enabled.dart';
 
 /// Used when calling [configure] to configure the RevenueCat plugin
 class PurchasesConfiguration {
@@ -73,7 +74,21 @@ class PurchasesConfiguration {
   /// setting an attribution network ID AND the user has not limited ad tracking on their device.
   ///
   /// Default is enabled.
-  bool automaticDeviceIdentifierCollectionEnabled = true;
+  @Deprecated('Use deviceIdentifierCollectionMode')
+  bool get automaticDeviceIdentifierCollectionEnabled {
+    final mode = deviceIdentifierCollectionMode;
+    if (mode != null) return mode == DeviceIdentifierCollectionMode.automatic;
+    return explicitAutomaticDeviceIdentifierCollectionEnabled[this] ?? true;
+  }
+
+  @Deprecated('Use deviceIdentifierCollectionMode')
+  set automaticDeviceIdentifierCollectionEnabled(bool enabled) =>
+      explicitAutomaticDeviceIdentifierCollectionEnabled[this] = enabled;
+
+  /// Which device identifiers the SDK collects and sends to RevenueCat on its own.
+  /// When null, the native SDK default applies ([DeviceIdentifierCollectionMode.automatic]).
+  /// Takes precedence over [automaticDeviceIdentifierCollectionEnabled].
+  DeviceIdentifierCollectionMode? deviceIdentifierCollectionMode;
 
   /// Enabling diagnostics will send some performance and debugging information from the SDK to our servers.
   /// Examples of this information include response times, cache hits or error codes.

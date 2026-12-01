@@ -24,6 +24,18 @@ class _PurchaseConfigurationApiTest {
     configuration.store = Store.playStore;
     configuration.storeKitVersion = storeKitVersion;
     configuration.automaticDeviceIdentifierCollectionEnabled = true;
+    bool automaticDeviceIdentifierCollectionEnabled =
+        configuration.automaticDeviceIdentifierCollectionEnabled;
+    DeviceIdentifierCollectionMode? deviceIdentifierCollectionMode =
+        configuration.deviceIdentifierCollectionMode;
+    configuration.deviceIdentifierCollectionMode = null;
+    configuration.deviceIdentifierCollectionMode =
+        DeviceIdentifierCollectionMode.automatic;
+    configuration.deviceIdentifierCollectionMode =
+        DeviceIdentifierCollectionMode.functional;
+    configuration.deviceIdentifierCollectionMode =
+        DeviceIdentifierCollectionMode.manualOnly;
+    String value = DeviceIdentifierCollectionMode.automatic.value;
     configuration.diagnosticsEnabled = true;
     bool useExternalPurchaseCustomLinks =
         configuration.useExternalPurchaseCustomLinks;

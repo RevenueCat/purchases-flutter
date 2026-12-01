@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'object_wrappers.dart';
+import 'src/explicit_automatic_device_identifier_collection_enabled.dart';
 
 export 'object_wrappers.dart';
 
@@ -187,7 +188,10 @@ class Purchases {
         'pendingTransactionsForPrepaidPlansEnabled':
             purchasesConfiguration.pendingTransactionsForPrepaidPlansEnabled,
         'automaticDeviceIdentifierCollectionEnabled':
-            purchasesConfiguration.automaticDeviceIdentifierCollectionEnabled,
+            explicitAutomaticDeviceIdentifierCollectionEnabled[
+                purchasesConfiguration],
+        'deviceIdentifierCollectionMode':
+            purchasesConfiguration.deviceIdentifierCollectionMode?.value,
         'diagnosticsEnabled': purchasesConfiguration.diagnosticsEnabled,
         'preferredUILocaleOverride':
             purchasesConfiguration.preferredUILocaleOverride,

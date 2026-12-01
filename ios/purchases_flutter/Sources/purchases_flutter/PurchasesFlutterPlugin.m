@@ -71,11 +71,8 @@ NSString *PurchasesLogHandlerEvent = @"Purchases-LogHandlerEvent";
         NSString * _Nullable userDefaultsSuiteName = arguments[@"userDefaultsSuiteName"];
         NSString *storeKitVersion = arguments[@"storeKitVersion"];
         NSString * _Nullable preferredUILocaleOverride = arguments[@"preferredUILocaleOverride"];
-        BOOL automaticDeviceIdentifierCollectionEnabled = YES;
-        object = arguments[@"automaticDeviceIdentifierCollectionEnabled"];
-        if (object != [NSNull null] && object != nil) {
-            automaticDeviceIdentifierCollectionEnabled = [object boolValue];
-        }
+        NSNumber * _Nullable automaticDeviceIdentifierCollectionEnabled = arguments[@"automaticDeviceIdentifierCollectionEnabled"];
+        NSString * _Nullable deviceIdentifierCollectionMode = arguments[@"deviceIdentifierCollectionMode"];
         BOOL diagnosticsEnabled = NO;
         object = arguments[@"diagnosticsEnabled"];
         if (object != [NSNull null] && object != nil) {
@@ -103,6 +100,7 @@ automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEn
    preferredUILocaleOverride:preferredUILocaleOverride
 useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
 enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
+deviceIdentifierCollectionMode:deviceIdentifierCollectionMode
                       result:result];
     } else if ([@"setAllowSharingStoreAccount" isEqualToString:call.method]) {
         [self setAllowSharingStoreAccount:[arguments[@"allowSharing"] boolValue] result:result];
@@ -343,11 +341,12 @@ purchasesAreCompletedBy:(nullable NSString *)purchasesAreCompletedBy
        storeKitVersion:(nullable NSString *)storeKitVersion
 shouldShowInAppMessagesAutomatically:(BOOL)shouldShowInAppMessagesAutomatically
       verificationMode:(nullable NSString *)verificationMode
-automaticDeviceIdentifierCollectionEnabled:(BOOL)automaticDeviceIdentifierCollectionEnabled
+automaticDeviceIdentifierCollectionEnabled:(nullable NSNumber *)automaticDeviceIdentifierCollectionEnabled
     diagnosticsEnabled:(BOOL)diagnosticsEnabled
  preferredUILocaleOverride:(nullable NSString *)preferredUILocaleOverride
 useExternalPurchaseCustomLinks:(BOOL)useExternalPurchaseCustomLinks
 enableExternalPurchasesInSimulator:(BOOL)enableExternalPurchasesInSimulator
+deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMode
                  result:(FlutterResult)result {
     if ([appUserID isKindOfClass:NSNull.class]) {
         appUserID = nil;
@@ -368,10 +367,13 @@ enableExternalPurchasesInSimulator:(BOOL)enableExternalPurchasesInSimulator
                          shouldShowInAppMessagesAutomatically:shouldShowInAppMessagesAutomatically
                                              verificationMode:verificationMode.mappingNSNullToNil
                                            diagnosticsEnabled:diagnosticsEnabled
-                   automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled
+                   automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled.mappingNSNullToNil
                                               preferredLocale:preferredUILocaleOverride.mappingNSNullToNil
                                useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
-                           enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator];
+                           enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
+                                                   iamEnabled:NO
+                                          keychainAccessGroup:nil
+                               deviceIdentifierCollectionMode:deviceIdentifierCollectionMode.mappingNSNullToNil];
 
     purchases.delegate = self;
 

@@ -126,11 +126,12 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                         .argument("automaticDeviceIdentifierCollectionEnabled");
                 Boolean diagnosticsEnabled = call.argument("diagnosticsEnabled");
                 String preferredUILocaleOverride = call.argument("preferredUILocaleOverride");
+                String deviceIdentifierCollectionMode = call.argument("deviceIdentifierCollectionMode");
                 setupPurchases(apiKey, appUserId, purchasesAreCompletedBy, useAmazon,
                         shouldShowInAppMessagesAutomatically, verificationMode,
                         pendingTransactionsForPrepaidPlansEnabled,
                         automaticDeviceIdentifierCollectionEnabled, diagnosticsEnabled,
-                        preferredUILocaleOverride, result);
+                        preferredUILocaleOverride, deviceIdentifierCollectionMode, result);
                 break;
             case "setAllowSharingStoreAccount":
                 Boolean allowSharing = call.argument("allowSharing");
@@ -450,6 +451,7 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
             @Nullable Boolean automaticDeviceIdentifierCollectionEnabled,
             @Nullable Boolean diagnosticsEnabled,
             @Nullable String preferredUILocaleOverride,
+            @Nullable String deviceIdentifierCollectionMode,
             final Result result) {
         if (this.applicationContext != null) {
             PlatformInfo platformInfo = new PlatformInfo(PLATFORM_NAME, PLUGIN_VERSION);
@@ -470,7 +472,10 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                     pendingTransactionsForPrepaidPlansEnabled,
                     diagnosticsEnabled,
                     automaticDeviceIdentifierCollectionEnabled,
-                    preferredUILocaleOverride);
+                    preferredUILocaleOverride,
+                    null,
+                    null,
+                    deviceIdentifierCollectionMode);
 
             setUpdatedCustomerInfoListener();
             result.success(null);

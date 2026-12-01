@@ -100,7 +100,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -134,7 +135,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -166,7 +168,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -201,7 +204,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -1794,7 +1798,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -1827,7 +1832,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': true,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -1861,7 +1867,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -1914,7 +1921,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -1947,6 +1955,7 @@ void main() {
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
             'automaticDeviceIdentifierCollectionEnabled': false,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -1954,6 +1963,121 @@ void main() {
           },
         ),
       ],
+    );
+  });
+
+  test('configure with automaticDeviceIdentifierCollectionEnabled true', () async {
+    await Purchases.configure(
+      PurchasesConfiguration('api_key')
+        ..automaticDeviceIdentifierCollectionEnabled = true,
+    );
+    expect(
+      log.single.arguments['automaticDeviceIdentifierCollectionEnabled'],
+      true,
+    );
+  });
+
+  test('automaticDeviceIdentifierCollectionEnabled is true by default', () {
+    expect(
+      PurchasesConfiguration('api_key')
+          .automaticDeviceIdentifierCollectionEnabled,
+      true,
+    );
+  });
+
+  test('configure sends null device identifier collection values by default',
+      () async {
+    await Purchases.configure(PurchasesConfiguration('api_key'));
+    final arguments = log.single.arguments as Map;
+    expect(arguments['automaticDeviceIdentifierCollectionEnabled'], isNull);
+    expect(arguments['deviceIdentifierCollectionMode'], isNull);
+  });
+
+  test('automaticDeviceIdentifierCollectionEnabled follows the mode when set',
+      () {
+    expect(
+      (PurchasesConfiguration('api_key')
+            ..deviceIdentifierCollectionMode =
+                DeviceIdentifierCollectionMode.functional)
+          .automaticDeviceIdentifierCollectionEnabled,
+      false,
+    );
+    expect(
+      (PurchasesConfiguration('api_key')
+            ..deviceIdentifierCollectionMode =
+                DeviceIdentifierCollectionMode.manualOnly)
+          .automaticDeviceIdentifierCollectionEnabled,
+      false,
+    );
+    expect(
+      (PurchasesConfiguration('api_key')
+            ..automaticDeviceIdentifierCollectionEnabled = false
+            ..deviceIdentifierCollectionMode =
+                DeviceIdentifierCollectionMode.automatic)
+          .automaticDeviceIdentifierCollectionEnabled,
+      true,
+    );
+    expect(
+      (PurchasesConfiguration('api_key')
+            ..automaticDeviceIdentifierCollectionEnabled = false)
+          .automaticDeviceIdentifierCollectionEnabled,
+      false,
+    );
+  });
+
+  test('configure sends the explicit bool, not the value derived from the mode',
+      () async {
+    await Purchases.configure(
+      PurchasesConfiguration('api_key')
+        ..automaticDeviceIdentifierCollectionEnabled = false
+        ..deviceIdentifierCollectionMode =
+            DeviceIdentifierCollectionMode.automatic,
+    );
+    final arguments = log.single.arguments as Map;
+    expect(arguments['automaticDeviceIdentifierCollectionEnabled'], false);
+    expect(arguments['deviceIdentifierCollectionMode'], 'AUTOMATIC');
+  });
+
+  test('deviceIdentifierCollectionMode is unset by default', () {
+    expect(
+      PurchasesConfiguration('api_key').deviceIdentifierCollectionMode,
+      isNull,
+    );
+  });
+
+  test('configure with deviceIdentifierCollectionMode automatic', () async {
+    await Purchases.configure(
+      PurchasesConfiguration('api_key')
+        ..deviceIdentifierCollectionMode =
+            DeviceIdentifierCollectionMode.automatic,
+    );
+    expect(
+      log.single.arguments['deviceIdentifierCollectionMode'],
+      'AUTOMATIC',
+    );
+  });
+
+  test('configure with deviceIdentifierCollectionMode functional', () async {
+    await Purchases.configure(
+      PurchasesConfiguration('api_key')
+        ..deviceIdentifierCollectionMode =
+            DeviceIdentifierCollectionMode.functional,
+    );
+    expect(
+      log.single.arguments['deviceIdentifierCollectionMode'],
+      'FUNCTIONAL',
+    );
+  });
+
+  test('configure with deviceIdentifierCollectionMode manualOnly', () async {
+    await Purchases.configure(
+      PurchasesConfiguration('api_key')
+        ..deviceIdentifierCollectionMode =
+            DeviceIdentifierCollectionMode.manualOnly,
+    );
+    expect(
+      log.single.arguments['deviceIdentifierCollectionMode'],
+      'MANUAL_ONLY',
     );
   });
 
@@ -1978,7 +2102,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': 'de_DE',
             'useExternalPurchaseCustomLinks': false,
@@ -2010,7 +2135,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': true,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
@@ -2043,7 +2169,8 @@ void main() {
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
-            'automaticDeviceIdentifierCollectionEnabled': true,
+            'automaticDeviceIdentifierCollectionEnabled': null,
+            'deviceIdentifierCollectionMode': null,
             'diagnosticsEnabled': false,
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': true,
