@@ -64,7 +64,7 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private static final String PLATFORM_NAME = "flutter";
-    private static final String PLUGIN_VERSION = "12.0.0";
+    private static final String PLUGIN_VERSION = "12.1.0";
 
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
