@@ -844,7 +844,7 @@ class Purchases {
   static Future<bool> get isAnonymous async =>
       await _channel.invokeMethod('isAnonymous') as bool;
 
-  /// Returns true if RevenueCat has already been intialized through [configure].
+  /// Returns true if RevenueCat has already been initialized through [configure].
   static Future<bool> get isConfigured async =>
       await _channel.invokeMethod('isConfigured') as bool;
 
@@ -1140,7 +1140,7 @@ class Purchases {
   /// iOS only, requires iOS 18.0 or greater with StoreKit 2.
   ///
   /// Use this function to retrieve the eligible [WinBackOffer]s that a subscriber
-  /// is eligible for for a given [StoreProduct].
+  /// is eligible for a given [StoreProduct].
   ///
   /// [product] The [StoreProduct] the user intends to purchase.
   static Future<List<WinBackOffer>> getEligibleWinBackOffersForProduct(
@@ -1159,7 +1159,7 @@ class Purchases {
   /// iOS only, requires iOS 18.0 or greater with StoreKit 2.
   ///
   /// Use this function to retrieve the eligible [WinBackOffer]s that a subscriber
-  /// is eligible for for a given [Package].
+  /// is eligible for a given [Package].
   ///
   /// [package] The [Package] the user intends to purchase.
   static Future<List<WinBackOffer>> getEligibleWinBackOffersForPackage(
