@@ -33,7 +33,7 @@ files_with_version_number = {
     './lib/web/purchases_flutter_web.dart' => ['_pluginVersion = \'{x}\''],
 }
 
-internal_repo_name = 'purchases-flutter_internal'
+internal_repo_name = current_repo_name
 public_repo_name = 'purchases-flutter'
 changelog_latest_path = './CHANGELOG-LATEST.md'
 changelog_path = './CHANGELOG.md'
@@ -169,11 +169,7 @@ end
 
 desc "Tag current branch with current version number"
 lane :tag_current_branch do |options|
-  version_number = current_version_number
-  check_no_git_tag_exists(version_number)
-
-  add_git_tag(tag: version_number)
-  push_git_tags(tag: version_number)
+  create_release_tag(version: current_version_number)
 end
 
 desc "Update hybrid common pod and gradle"
@@ -522,10 +518,4 @@ def get_phc_version
   UI.user_error!("Android and iOS PHC (UI) versions don't match. Please make sure they match.") unless versions_match
 
   ios_phc_version
-end
-
-def check_no_git_tag_exists(version_number)
-  if git_tag_exists(tag: version_number, remote: true, remote_name: 'origin')
-    raise "git tag with version #{version_number} already exists!"
-  end
 end
