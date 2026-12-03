@@ -51,28 +51,28 @@ url = "https://github.com/gradle/gradle-distributions/releases/download/v9.1.0/g
 url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/294652020"
 
 [[tools.java]]
-version = "liberica-17.0.6+10"
+version = "liberica-17.0.21.1+5"
 backend = "core:java"
 
 [tools.java."platforms.linux-arm64"]
-checksum = "sha256:f798320517ad218fac7c0d1d76f9f774a17fd767b6d82057356b97c24f5878bf"
-url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-linux-aarch64.tar.gz"
+checksum = "sha256:4b6e5d4971b6e27499afd3fe2e3f5c44bd01dcc5611c131ef404ed7716971085"
+url = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1%2B5-linux-aarch64.tar.gz"
 
 [tools.java."platforms.linux-x64"]
-checksum = "sha256:fa73afb4077120b6c5fe0a26585bac5b7ef6c9c84509d07601207a712a98ae7a"
-url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-linux-amd64.tar.gz"
+checksum = "sha256:add6f8c21289daf20eb38cd8fbd05bc374773038512cae655844e4e9a9a4f3d3"
+url = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1%2B5-linux-amd64.tar.gz"
 
 [tools.java."platforms.macos-arm64"]
-checksum = "sha256:cfc2b548e67a8d8912d37a2ee5ba142df7e4ba71c9c2eca5f1799a36a9b9b14e"
-url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-macos-aarch64.tar.gz"
+checksum = "sha256:c7ed61b6401477ff02b2af6a62dceb6d88b8973391c952d7f343497f0552e1a8"
+url = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1%2B5-macos-aarch64.tar.gz"
 
 [tools.java."platforms.macos-x64"]
-checksum = "sha256:35a82e259d8f0fc88d4b7f18389a762bea727dee4bba66f54bfcb8956497bf0d"
-url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-macos-amd64.tar.gz"
+checksum = "sha256:8061b8cb7004b22c1857bc7774861e68fc9fe7b8676b9df9c493ca1f3797e98f"
+url = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1%2B5-macos-amd64.tar.gz"
 
 [tools.java."platforms.windows-x64"]
-checksum = "sha256:2a0dc4d1fd869f31fce3aa439b088250f0292ef88ed7a494b0e3ec97ae64da52"
-url = "https://github.com/bell-sw/Liberica/releases/download/17.0.6%2B10/bellsoft-jdk17.0.6%2B10-windows-amd64.zip"
+checksum = "sha256:48b438ca85d91c6497c9ec235af6a506e4ca6a0903b8aa6229e19c61c1fcb509"
+url = "https://github.com/bell-sw/Liberica/releases/download/17.0.21.1%2B5/bellsoft-jdk17.0.21.1%2B5-windows-amd64.zip"
 
 [[tools.ruby]]
 version = "3.3.14"
