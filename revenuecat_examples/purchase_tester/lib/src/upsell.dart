@@ -10,6 +10,7 @@ import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
 import 'cats.dart';
 import 'checkpoints_screen.dart';
+import 'configured_ad_rewards_testing_screen.dart';
 import 'constant.dart';
 import 'custom_variables_editor.dart';
 import 'customer_center_view_screen.dart';
@@ -140,6 +141,16 @@ class _UpsellScreenState extends State<UpsellScreen> {
       appBar: AppBar(
         title: const Text('Upsell Screen'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.card_giftcard),
+            tooltip: 'Configured Ad Rewards',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const ConfiguredAdRewardsTestingScreen(),
+              ),
+            ),
+          ),
           Stack(
             children: [
               IconButton(

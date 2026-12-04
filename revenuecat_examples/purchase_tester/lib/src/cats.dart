@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import 'configured_ad_rewards_testing_screen.dart';
 import 'constant.dart';
 import 'initial.dart';
 
@@ -9,7 +10,21 @@ class CatsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Cats Screen')),
+        appBar: AppBar(
+          title: const Text('Cats Screen'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.card_giftcard),
+              tooltip: 'Configured Ad Rewards',
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ConfiguredAdRewardsTestingScreen(),
+                ),
+              ),
+            ),
+          ],
+        ),
         body: Center(
             child: Column(
           mainAxisSize: MainAxisSize.min,

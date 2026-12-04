@@ -1,6 +1,28 @@
 This project is a starting point for a Flutter application with a RevenueCat integration. For help 
 getting started with, view our [online documentation](https://docs.revenuecat.com).
 
+## Inspect configured ad rewards
+
+Configure the tester with your RevenueCat project as usual. Supply your ad unit
+through `RC_TEST_AD_UNIT_ID` using a local `--dart-define` or
+`--dart-define-from-file` configuration; keep real IDs and SDK keys out of
+committed source.
+
+Tap the gift icon (**Configured Ad Rewards**) in the Upsell or Cats screen's
+app bar, then tap **Get configured rewards**. The button is disabled if no ad
+unit is configured. No ad needs to be loaded or watched.
+
+The screen calls `Purchases.getAdRewards` with the configured ID unchanged and
+shows the primary reward and additional rewards in order, including virtual
+currency amounts, entitlement durations, and unsupported reward types. It
+distinguishes unavailable/malformed configuration from a successful lookup with
+no configured reward. Repeat the lookup to exercise native caching/fetching.
+
+Use a project with configured rewarded-ad rewards to inspect real values.
+To test the no-reward result, run with an unmatched ID in your local configuration.
+For ad loading, playback, tracking, and earned-reward verification, use the
+separate [`ads_tester`](../ads_tester/README.md) app.
+
 ## Present a checkpoint paywall in a Flutter route
 
 Set `paywallPresenter` and `errorDialogFactory` together to customize both for one checkpoint, including synchronization errors after the paywall completes. This example hosts `PaywallView` in an app-owned Flutter route; you can replace it with your own purchase UI.

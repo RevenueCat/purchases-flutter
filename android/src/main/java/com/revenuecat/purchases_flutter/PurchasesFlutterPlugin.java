@@ -432,6 +432,9 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
             case "trackRewardedAdPromptAccepted":
                 trackRewardedAdPromptAccepted(call.arguments(), result);
                 break;
+            case "getAdRewards":
+                getAdRewards(call.argument("adUnitId"), result);
+                break;
             case "generateRewardVerificationToken":
                 generateRewardVerificationToken(call.arguments(), result);
                 break;
@@ -1016,6 +1019,10 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
     private void trackRewardedAdPromptAccepted(Map<String, Object> arguments, final Result result) {
         CommonKt.trackRewardedAdPromptAccepted(arguments);
         result.success(null);
+    }
+
+    private void getAdRewards(String adUnitId, final Result result) {
+        CommonKt.getAdRewards(adUnitId, getOnNullableResult(result));
     }
 
     private void generateRewardVerificationToken(Map<String, Object> arguments, final Result result) {

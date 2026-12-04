@@ -139,6 +139,16 @@ cd revenuecat_examples/purchase_tester && flutter drive \
 3. Add corresponding tests in `test/`
 4. Update `api_tester/` if needed to cover the new API
 
+### Constructor Visibility
+
+- Keep constructors for SDK-created result models private by default. A public model does not automatically need a public constructor.
+- Prefer private named constructors when construction stays within the Dart library. When another SDK library needs access, consider a factory marked `@internal`.
+- Review constructors and decoding factories such as `fromMap` as deliberate API additions. Don't expose them solely for tests.
+- Public construction intended for app developers should be explicitly justified during review.
+- Preserve constructors already released publicly; tightening their visibility is a breaking change.
+
+Dart's `@internal` annotation provides analyzer guidance; it does not enforce private access.
+
 ## PR Checklist
 
 - [ ] `dart format .` is clean
