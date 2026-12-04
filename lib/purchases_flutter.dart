@@ -291,9 +291,16 @@ class Purchases {
   /// Offerings will be fetched and cached on instantiation so that, by the time
   /// they are needed, your prices are loaded for your purchase flow.
   ///
+  /// [currency] is the ISO 4217 currency code used to fetch offerings on Web.
+  /// It is ignored on other platforms. If omitted, the default currency is
+  /// used.
+  ///
   /// Time is money.
-  static Future<Offerings> getOfferings() async {
-    final res = await _channel.invokeMethod('getOfferings');
+  static Future<Offerings> getOfferings({String? currency}) async {
+    final res = await _channel.invokeMethod(
+      'getOfferings',
+      currency == null ? null : {'currency': currency},
+    );
     return Offerings.fromJson(
       Map<String, dynamic>.from(res),
     );
@@ -513,6 +520,7 @@ class Purchases {
     final purchaseResult =
       await _invokeReturningPurchaseResult('purchasePackage', {
         'packageIdentifier': packageToPurchase.identifier,
+        'currency': packageToPurchase.storeProduct.currencyCode,
         'presentedOfferingContext':
             packageToPurchase.presentedOfferingContext.toJson(),
         'googleOldProductIdentifier':
@@ -621,6 +629,7 @@ class Purchases {
     final purchaseResult =
       await _invokeReturningPurchaseResult('purchasePackage', {
         'packageIdentifier': packageToPurchase.identifier,
+        'currency': packageToPurchase.storeProduct.currencyCode,
         'presentedOfferingContext':
             packageToPurchase.presentedOfferingContext.toJson(),
         'signedDiscountTimestamp': promotionalOffer.timestamp.toString(),
@@ -670,6 +679,7 @@ class Purchases {
       return await _invokeReturningPurchaseResult(methodName, {
         ...purchaseArgs,
         'packageIdentifier': package.identifier,
+        'currency': package.storeProduct.currencyCode,
       });
     } else if (storeProduct != null) {
       if (kIsWeb) {

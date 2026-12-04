@@ -69,6 +69,9 @@ class _PurchasesFlutterApiTest {
 
   void _checkGetOfferings() async {
     Offerings offerings = await Purchases.getOfferings();
+    Offerings offeringsWithCurrency = await Purchases.getOfferings(
+      currency: 'USD',
+    );
   }
 
   void _checkGetCurrentOfferingForPlacement() async {

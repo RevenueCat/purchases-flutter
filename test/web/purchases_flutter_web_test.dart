@@ -29,11 +29,32 @@ void main() {
       sdkScript = script;
       append.callAsFunction(head, script);
     }).toJS;
+    final purchases = JSObject()
+      ..['getOfferings'] = (([JSObject? options]) {
+        final currency = options == null
+            ? null
+            : (options['currency'] as JSString).toDart;
+        calls.add(
+          currency == null
+              ? 'getOfferings()'
+              : 'getOfferings(currency: $currency)',
+        );
+        return Future<JSAny?>.value(
+          {'all': <String, dynamic>{}, 'current': null}.jsify(),
+        ).toJS;
+      }).toJS
+      ..['purchasePackage'] = ((JSObject options) {
+        final currency = (options['currency'] as JSString).toDart;
+        calls.add('purchasePackage(currency: $currency)');
+        return Future<JSAny?>.value(<String, dynamic>{}.jsify()).toJS;
+      }).toJS;
     globalContext['PurchasesHybridMappings'] = JSObject()
       ..['PurchasesCommon'] = (JSObject()
         ..['setProxyUrl'] = ((JSString url) {
           calls.add('setProxyUrl(${url.toDart})');
-        }).toJS);
+        }).toJS
+        ..['isConfigured'] = (() => true.toJS).toJS
+        ..['getInstance'] = (() => purchases).toJS);
 
     PurchasesFlutterPlugin.registerWith(webPluginRegistrar);
     final plugin = PurchasesFlutterPlugin();
@@ -82,4 +103,38 @@ void main() {
     await Purchases.setProxyURL('https://proxy.example.com');
     expect(calls, ['setProxyUrl(https://proxy.example.com)']);
   });
+
+  test(
+    'getOfferings forwards currency to purchases-js hybrid mappings',
+    () async {
+      await Purchases.getOfferings(currency: 'EUR');
+
+      expect(calls, ['getOfferings(currency: EUR)']);
+    },
+  );
+
+  test(
+    'getOfferings without currency calls purchases-js without options',
+    () async {
+      await Purchases.getOfferings();
+
+      expect(calls, ['getOfferings()']);
+    },
+  );
+
+  test(
+    'purchasePackage forwards currency to purchases-js hybrid mappings',
+    () async {
+      await const MethodChannel('purchases_flutter').invokeMethod<void>(
+        'purchasePackage',
+        {
+          'packageIdentifier': 'monthly',
+          'currency': 'EUR',
+          'presentedOfferingContext': {'offeringIdentifier': 'default'},
+        },
+      );
+
+      expect(calls, ['purchasePackage(currency: EUR)']);
+    },
+  );
 }

@@ -147,6 +147,22 @@ void main() {
     );
   });
 
+  test('getOfferings passes currency through the method channel', () async {
+    response = {'all': <String, dynamic>{}, 'current': null};
+
+    await Purchases.getOfferings(currency: 'EUR');
+
+    expect(
+      log,
+      <Matcher>[
+        isMethodCall(
+          'getOfferings',
+          arguments: <String, dynamic>{'currency': 'EUR'},
+        ),
+      ],
+    );
+  });
+
   test('setupPurchases with storeKitVersion', () async {
     await Purchases.setup(
       'api_key',
@@ -731,6 +747,7 @@ void main() {
             'purchasePackage',
             arguments: <String, dynamic>{
               'packageIdentifier': '\$rc_lifetime',
+              'currency': 'USD',
               'presentedOfferingContext': <String, dynamic>{
                 'offeringIdentifier': 'main',
                 'placementIdentifier': null,
@@ -800,6 +817,7 @@ void main() {
             'purchasePackageWithWinBackOffer',
             arguments: <String, dynamic>{
               'packageIdentifier': '\$rc_lifetime',
+              'currency': 'USD',
               'presentedOfferingContext': <String, dynamic>{
                 'offeringIdentifier': 'main',
                 'placementIdentifier': null,
@@ -871,6 +889,7 @@ void main() {
             'purchasePackage',
             arguments: <String, dynamic>{
               'packageIdentifier': '\$rc_lifetime',
+              'currency': 'USD',
               'presentedOfferingContext': <String, dynamic>{
                 'offeringIdentifier': 'main',
                 'placementIdentifier': null,
@@ -929,6 +948,7 @@ void main() {
             'purchasePackage',
             arguments: <String, dynamic>{
               'packageIdentifier': '\$rc_lifetime',
+              'currency': 'USD',
               'presentedOfferingContext': <String, dynamic>{
                 'offeringIdentifier': 'main',
                 'placementIdentifier': null,
@@ -1296,6 +1316,7 @@ void main() {
             'purchasePackage',
             arguments: <String, dynamic>{
               'packageIdentifier': '\$rc_lifetime',
+              'currency': 'USD',
               'presentedOfferingContext': <String, dynamic>{
                 'offeringIdentifier': 'main',
                 'placementIdentifier': null,
@@ -1358,6 +1379,7 @@ void main() {
             'purchasePackage',
             arguments: <String, dynamic>{
               'packageIdentifier': '\$rc_lifetime',
+              'currency': 'USD',
               'presentedOfferingContext': <String, dynamic>{
                 'offeringIdentifier': 'main',
                 'placementIdentifier': null,

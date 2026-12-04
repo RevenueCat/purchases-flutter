@@ -107,7 +107,7 @@ class PurchasesFlutterPlugin {
         case 'getCustomerInfo':
           return _getCustomerInfo();
         case 'getOfferings':
-          return _getOfferings();
+          return _getOfferings(call.arguments);
         case 'getCurrentOfferingForPlacement':
           return _getCurrentOfferingForPlacement(call.arguments);
         case 'getAppUserID':
@@ -244,8 +244,10 @@ class PurchasesFlutterPlugin {
   Future<Map<String, dynamic>> _getCustomerInfo() async =>
       await _getMapFromInstanceMethod('getCustomerInfo', []);
 
-  Future<Map<String, dynamic>> _getOfferings() async =>
-      await _getMapFromInstanceMethod('getOfferings', []);
+  Future<Map<String, dynamic>> _getOfferings(dynamic arguments) async =>
+      await _getMapFromInstanceMethod('getOfferings', [
+        if (arguments != null) Map<String, dynamic>.from(arguments),
+      ]);
 
   Future<Map<String, dynamic>?> _getCurrentOfferingForPlacement(
     dynamic arguments,
@@ -275,6 +277,7 @@ class PurchasesFlutterPlugin {
     final packageIdentifier = arguments['packageIdentifier'] as String;
     final options = {
       'packageIdentifier': packageIdentifier,
+      'currency': arguments['currency'],
       'presentedOfferingContext': arguments['presentedOfferingContext'],
       'customerEmail': arguments['customerEmail'],
     };
