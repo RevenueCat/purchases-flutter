@@ -684,6 +684,10 @@ void main() {
     );
     expect(
       PurchasesErrorHelper.getErrorCode(PlatformException(code: '43')),
+      PurchasesErrorCode.itemNotPurchasedError,
+    );
+    expect(
+      PurchasesErrorHelper.getErrorCode(PlatformException(code: '9999')),
       PurchasesErrorCode.unknownError,
     );
   });

@@ -90,4 +90,6 @@ enum PurchasesErrorCode {
   expiredWebPurchaseToken,
   /// Error thrown when simulating a purchase failure in Test Store.
   testStoreSimulatedPurchaseError,
+  /// The subscriber has not purchased the provided item.
+  itemNotPurchasedError,
 }

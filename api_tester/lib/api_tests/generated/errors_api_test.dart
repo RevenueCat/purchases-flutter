@@ -51,6 +51,7 @@ class _ErrorsApiTest {
       case PurchasesErrorCode.purchaseBelongsToOtherUser:
       case PurchasesErrorCode.expiredWebPurchaseToken:
       case PurchasesErrorCode.testStoreSimulatedPurchaseError:
+      case PurchasesErrorCode.itemNotPurchasedError:
         break;
     }
   }
