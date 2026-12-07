@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/RevenueCat/purchases-hybrid-common.git", exact: "21.6.0")
+        .package(url: "https://github.com/RevenueCat/purchases-hybrid-common.git", exact: "21.7.0")
     ],
     targets: [
         .target(
