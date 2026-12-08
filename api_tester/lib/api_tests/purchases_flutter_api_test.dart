@@ -195,6 +195,21 @@ class _PurchasesFlutterApiTest {
     CustomerInfo customerInfo = await Purchases.logOut();
   }
 
+  void _checkIAMAuthentication(IdentityCredential credential) async {
+    CustomerInfo customerInfo = await Purchases.logInWithIdentity(credential);
+    String? accessToken = await Purchases.getCurrentAccessToken();
+
+    void errorListener(PurchasesError error) {}
+    AuthenticationErrorListener typedErrorListener = errorListener;
+    Purchases.addAuthenticationErrorListener(errorListener);
+    Purchases.removeAuthenticationErrorListener(errorListener);
+
+    void tokenListener(String? accessToken) {}
+    AccessTokenUpdatedListener typedTokenListener = tokenListener;
+    Purchases.addAccessTokenUpdatedListener(tokenListener);
+    Purchases.removeAccessTokenUpdatedListener(tokenListener);
+  }
+
   void _checkSetDebugLogsEnabled() {
     bool setDebugLogsEnabled = false;
     Future<void> setDebugLogsEnabledFuture =

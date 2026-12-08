@@ -118,6 +118,23 @@ class PurchasesConfiguration {
   /// Enabled by default. Has no effect on a physical device, nor while
   /// [useExternalPurchaseCustomLinks] is disabled.
   bool enableExternalPurchasesInSimulator = true;
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Whether the SDK prefers token-based (IAM) user sessions. Required for
+  /// [Purchases.logInWithIdentity] and the authentication listeners.
+  ///
+  /// Disabled by default.
+  bool iamEnabled = false;
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// iOS-only, will be ignored for Android.
+  /// The keychain access group IAM tokens are stored in, to share them with
+  /// app extensions. Ignored unless [iamEnabled] is true.
+  String? keychainAccessGroup;
 }
 
 /// A [PurchasesConfiguration] convenience object that

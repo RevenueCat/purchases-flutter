@@ -9,6 +9,7 @@ import 'package:api_tester/api_tests/models/configured_ad_rewards_api_test.dart'
 import 'package:api_tester/api_tests/models/customer_info_wrapper_api_test.dart';
 import 'package:api_tester/api_tests/models/entitlement_info_wrapper_api_test.dart';
 import 'package:api_tester/api_tests/models/entitlement_infos_wrapper_api_test.dart';
+import 'package:api_tester/api_tests/models/identity_credential_api_test.dart';
 import 'package:api_tester/api_tests/models/installments_info_api_test.dart';
 import 'package:api_tester/api_tests/models/introductory_price_api_test.dart';
 import 'package:api_tester/api_tests/models/offering_wrapper_api_test.dart';

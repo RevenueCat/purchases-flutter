@@ -43,6 +43,21 @@ typedef LogHandler = void Function(
   String message,
 );
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
+/// Hears about IAM authentication errors that no explicit call reports, such
+/// as a failed token refresh. After one, treat every access token received so
+/// far as invalid.
+typedef AuthenticationErrorListener = void Function(PurchasesError error);
+
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
+/// Hears about changes to the current user's IAM access token: a new one after
+/// login or refresh, or null once cleared.
+typedef AccessTokenUpdatedListener = void Function(String? accessToken);
+
 /// Entry point for Purchases.
 class Purchases {
   static final Set<CustomerInfoUpdateListener> _customerInfoUpdateListeners =
@@ -50,6 +65,12 @@ class Purchases {
 
   static final Set<ReadyForPromotedProductPurchaseListener>
       _readyForPromotedProductPurchaseListeners = {};
+
+  static final Set<AuthenticationErrorListener> _authenticationErrorListeners =
+      {};
+
+  static final Set<AccessTokenUpdatedListener> _accessTokenUpdatedListeners =
+      {};
 
   static CustomerInfo? _lastReceivedCustomerInfo;
 
@@ -80,6 +101,20 @@ class Purchases {
           break;
         case 'Purchases-LogHandlerEvent':
           handleLogHandlerEvent(call);
+          break;
+        case 'Purchases-AuthenticationError':
+          final args = Map<String, dynamic>.from(call.arguments);
+          final error = PurchasesError.fromJson(args);
+          for (final listener in _authenticationErrorListeners.toList()) {
+            listener(error);
+          }
+          break;
+        case 'Purchases-AccessTokenUpdated':
+          final args = Map<String, dynamic>.from(call.arguments);
+          final String? accessToken = args['accessToken'];
+          for (final listener in _accessTokenUpdatedListeners.toList()) {
+            listener(accessToken);
+          }
           break;
       }
     });
@@ -199,6 +234,8 @@ class Purchases {
             purchasesConfiguration.useExternalPurchaseCustomLinks,
         'enableExternalPurchasesInSimulator':
             purchasesConfiguration.enableExternalPurchasesInSimulator,
+        'iamEnabled': purchasesConfiguration.iamEnabled,
+        'keychainAccessGroup': purchasesConfiguration.keychainAccessGroup,
       },
     );
   }
@@ -784,6 +821,82 @@ class Purchases {
     final result = await _channel.invokeMethod('logOut');
     return CustomerInfo.fromJson(Map<String, dynamic>.from(result));
   }
+
+  ///================================================================================
+  /// IAM Authentication
+  ///================================================================================
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Logs in through IAM with an identity from an external provider. Requires
+  /// configuring with [PurchasesConfiguration.iamEnabled].
+  ///
+  /// Returns the new user's [CustomerInfo], or throws a [PlatformException] if
+  /// the login failed or [configure] hasn't been called. Facebook identities
+  /// fail with [PurchasesErrorCode.unsupportedError] on iOS.
+  ///
+  /// [credential] The identity the provider returned.
+  static Future<CustomerInfo> logInWithIdentity(
+    IdentityCredential credential,
+  ) async {
+    final result = await _channel.invokeMethod('logInWithIdentity', {
+      'identity': {
+        'source': credential.source.value,
+        'token': credential.token,
+        if (credential.email != null) 'email': credential.email,
+      },
+    });
+    return CustomerInfo.fromJson(Map<String, dynamic>.from(result));
+  }
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// The current user's IAM access token, or null if there isn't one. Throws a
+  /// [PlatformException] if [configure] hasn't been called.
+  static Future<String?> getCurrentAccessToken() =>
+      _channel.invokeMethod<String>('getCurrentAccessToken');
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Adds a listener for IAM authentication errors that no explicit call
+  /// reports. Can be added before [configure], but is only called while the
+  /// SDK is configured with [PurchasesConfiguration.iamEnabled].
+  static void addAuthenticationErrorListener(
+    AuthenticationErrorListener listener,
+  ) =>
+      _authenticationErrorListeners.add(listener);
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Removes a listener added with [addAuthenticationErrorListener].
+  static void removeAuthenticationErrorListener(
+    AuthenticationErrorListener listener,
+  ) =>
+      _authenticationErrorListeners.remove(listener);
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Adds a listener for changes to the current user's IAM access token. Can be
+  /// added before [configure], but is only called while the SDK is configured
+  /// with [PurchasesConfiguration.iamEnabled].
+  static void addAccessTokenUpdatedListener(
+    AccessTokenUpdatedListener listener,
+  ) =>
+      _accessTokenUpdatedListeners.add(listener);
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Removes a listener added with [addAccessTokenUpdatedListener].
+  static void removeAccessTokenUpdatedListener(
+    AccessTokenUpdatedListener listener,
+  ) =>
+      _accessTokenUpdatedListeners.remove(listener);
 
   /// Enables/Disables debugs logs
   @Deprecated('Use setLogLevel')

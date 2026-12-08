@@ -117,4 +117,63 @@ void main() {
     expect(selfRemovingListenerCallCount, 1);
     expect(otherListenerCallCount, 2);
   });
+
+  test('AuthenticationError notifies listeners with a PurchasesError',
+      () async {
+    final received = <PurchasesError>[];
+    void listener(PurchasesError error) => received.add(error);
+    Purchases.addAuthenticationErrorListener(listener);
+
+    _performDartSideChannelMethodCall('Purchases-AuthenticationError', {
+      'code': 11,
+      'message': 'Token refresh failed',
+      'underlyingErrorMessage': '',
+      'readableErrorCode': 'INVALID_CREDENTIALS',
+    });
+    await Future<void>.delayed(Duration.zero);
+
+    Purchases.removeAuthenticationErrorListener(listener);
+    _performDartSideChannelMethodCall('Purchases-AuthenticationError', {
+      'code': 11,
+      'message': 'Token refresh failed',
+      'underlyingErrorMessage': '',
+    });
+    await Future<void>.delayed(Duration.zero);
+
+    expect(received, [
+      const PurchasesError(
+        PurchasesErrorCode.invalidCredentialsError,
+        'Token refresh failed',
+        '',
+        'INVALID_CREDENTIALS',
+      ),
+    ]);
+  });
+
+  test('AccessTokenUpdated notifies listeners with new and cleared tokens',
+      () async {
+    final received = <String?>[];
+    void listener(String? accessToken) => received.add(accessToken);
+    Purchases.addAccessTokenUpdatedListener(listener);
+
+    _performDartSideChannelMethodCall(
+      'Purchases-AccessTokenUpdated',
+      {'accessToken': 'new_token'},
+    );
+    await Future<void>.delayed(Duration.zero);
+    _performDartSideChannelMethodCall(
+      'Purchases-AccessTokenUpdated',
+      {'accessToken': null},
+    );
+    await Future<void>.delayed(Duration.zero);
+
+    Purchases.removeAccessTokenUpdatedListener(listener);
+    _performDartSideChannelMethodCall(
+      'Purchases-AccessTokenUpdated',
+      {'accessToken': 'ignored'},
+    );
+    await Future<void>.delayed(Duration.zero);
+
+    expect(received, ['new_token', null]);
+  });
 }

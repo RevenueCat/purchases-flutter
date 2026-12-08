@@ -69,5 +69,9 @@ class _PurchaseConfigurationApiTest {
     configuration.storeKitVersion = storeKitVersion;
     configuration.automaticDeviceIdentifierCollectionEnabled = true;
     configuration.diagnosticsEnabled = true;
+    configuration.iamEnabled = true;
+    bool iamEnabled = configuration.iamEnabled;
+    configuration.keychainAccessGroup = "group.fake";
+    String? keychainAccessGroup = configuration.keychainAccessGroup;
   }
 }

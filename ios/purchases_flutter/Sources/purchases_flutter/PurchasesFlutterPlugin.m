@@ -35,6 +35,8 @@ typedef void (^RCStartPurchaseBlock)(RCPurchaseCompletedBlock);
 NSString *PurchasesCustomerInfoUpdatedEvent = @"Purchases-CustomerInfoUpdated";
 NSString *PurchasesReadyForPromotedProductPurchaseEvent = @"Purchases-ReadyForPromotedProductPurchase";
 NSString *PurchasesLogHandlerEvent = @"Purchases-LogHandlerEvent";
+NSString *PurchasesAuthenticationErrorEvent = @"Purchases-AuthenticationError";
+NSString *PurchasesAccessTokenUpdatedEvent = @"Purchases-AccessTokenUpdated";
 
 @implementation PurchasesFlutterPlugin
 
@@ -88,6 +90,12 @@ NSString *PurchasesLogHandlerEvent = @"Purchases-LogHandlerEvent";
         if (object != [NSNull null] && object != nil) {
             enableExternalPurchasesInSimulator = [object boolValue];
         }
+        BOOL iamEnabled = NO;
+        object = arguments[@"iamEnabled"];
+        if (object != [NSNull null] && object != nil) {
+            iamEnabled = [object boolValue];
+        }
+        NSString * _Nullable keychainAccessGroup = [arguments[@"keychainAccessGroup"] mappingNSNullToNil];
         [self setupPurchases:apiKey
                    appUserID:appUserID
      purchasesAreCompletedBy:purchasesAreCompletedBy
@@ -101,6 +109,8 @@ automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEn
 useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
 enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
 deviceIdentifierCollectionMode:deviceIdentifierCollectionMode
+                  iamEnabled:iamEnabled
+         keychainAccessGroup:keychainAccessGroup
                       result:result];
     } else if ([@"setAllowSharingStoreAccount" isEqualToString:call.method]) {
         [self setAllowSharingStoreAccount:[arguments[@"allowSharing"] boolValue] result:result];
@@ -134,6 +144,12 @@ deviceIdentifierCollectionMode:deviceIdentifierCollectionMode
         [self logOutWithResult:result];
     } else if ([@"logIn" isEqualToString:call.method]) {
         [self logInAppUserID:arguments[@"appUserID"] result:result];
+    } else if ([@"logInWithIdentity" isEqualToString:call.method]) {
+        if ([self rejectIfNotConfigured:result]) return;
+        [self logInWithIdentity:arguments[@"identity"] result:result];
+    } else if ([@"getCurrentAccessToken" isEqualToString:call.method]) {
+        if ([self rejectIfNotConfigured:result]) return;
+        result(RCCommonFunctionality.currentAccessToken);
     } else if ([@"setDebugLogsEnabled" isEqualToString:call.method]) {
         [self setDebugLogsEnabled:[arguments[@"enabled"] boolValue] result:result];
     } else if ([@"setLogLevel" isEqualToString:call.method]) {
@@ -350,6 +366,8 @@ automaticDeviceIdentifierCollectionEnabled:(nullable NSNumber *)automaticDeviceI
 useExternalPurchaseCustomLinks:(BOOL)useExternalPurchaseCustomLinks
 enableExternalPurchasesInSimulator:(BOOL)enableExternalPurchasesInSimulator
 deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMode
+            iamEnabled:(BOOL)iamEnabled
+   keychainAccessGroup:(nullable NSString *)keychainAccessGroup
                  result:(FlutterResult)result {
     if ([appUserID isKindOfClass:NSNull.class]) {
         appUserID = nil;
@@ -374,11 +392,17 @@ deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMo
                                               preferredLocale:preferredUILocaleOverride.mappingNSNullToNil
                                useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
                            enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
-                                                   iamEnabled:NO
-                                          keychainAccessGroup:nil
+                                                   iamEnabled:iamEnabled
+                                          keychainAccessGroup:keychainAccessGroup
                                deviceIdentifierCollectionMode:deviceIdentifierCollectionMode.mappingNSNullToNil];
 
     purchases.delegate = self;
+    // Reconfiguring without IAM drops a listener left from an earlier configure.
+    if (iamEnabled) {
+        [self setAuthenticationListener];
+    } else {
+        [RCCommonFunctionality removeAuthenticationListener];
+    }
 
     result(nil);
 }
@@ -530,6 +554,25 @@ signedDiscountTimestamp:(nullable NSString *)discountTimestamp
 - (void)logInAppUserID:(NSString * _Nullable)appUserID
                 result:(FlutterResult)result {
     [RCCommonFunctionality logInWithAppUserID:appUserID completionBlock:[self getResponseCompletionBlock:result]];
+}
+
+- (void)logInWithIdentity:(nullable NSDictionary *)identity result:(FlutterResult)result {
+    NSDictionary *identityDictionary = [identity isKindOfClass:NSDictionary.class] ? identity : @{};
+    [RCCommonFunctionality logInWithIdentity:identityDictionary
+                             completionBlock:[self getResponseCompletionBlock:result]];
+}
+
+- (void)setAuthenticationListener {
+    [RCCommonFunctionality setAuthenticationListenerWithOnError:^(RCErrorContainer * _Nonnull error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self.channel invokeMethod:PurchasesAuthenticationErrorEvent arguments:error.info];
+        });
+    } onAccessTokenUpdated:^(NSString * _Nullable accessToken) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self.channel invokeMethod:PurchasesAccessTokenUpdatedEvent
+                             arguments:@{@"accessToken": accessToken ?: [NSNull null]}];
+        });
+    }];
 }
 
 - (void)logOutWithResult:(FlutterResult)result {
@@ -1033,6 +1076,17 @@ readyForPromotedProduct:(RCStoreProduct *)product
     result([FlutterError errorWithCode:[NSString stringWithFormat:@"%ld", (long) errorContainer.code]
                                message:errorContainer.message
                                details:errorContainer.info]);
+}
+
+/// Fails the call instead of crashing when the SDK isn't configured yet.
+- (BOOL)rejectIfNotConfigured:(FlutterResult)result {
+    if (RCPurchases.isConfigured) {
+        return NO;
+    }
+    result([FlutterError errorWithCode:[NSString stringWithFormat:@"%ld", (long) RCConfigurationError]
+                               message:@"Purchases must be configured before calling this method."
+                               details:nil]);
+    return YES;
 }
 
 - (void (^)(NSDictionary *, RCErrorContainer *))getResponseCompletionBlock:(FlutterResult)result {

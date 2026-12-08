@@ -14,6 +14,7 @@ import com.revenuecat.purchases.Purchases;
 import com.revenuecat.purchases.PurchasesErrorCode;
 import com.revenuecat.purchases.Store;
 import com.revenuecat.purchases.common.PlatformInfo;
+import com.revenuecat.purchases.hybridcommon.AuthenticationKt;
 import com.revenuecat.purchases.hybridcommon.CommonKt;
 import com.revenuecat.purchases.hybridcommon.ErrorContainer;
 import com.revenuecat.purchases.hybridcommon.OnNullableResult;
@@ -53,6 +54,8 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
 
     private static final String CUSTOMER_INFO_UPDATED = "Purchases-CustomerInfoUpdated";
     protected static final String LOG_HANDLER_EVENT = "Purchases-LogHandlerEvent";
+    private static final String AUTHENTICATION_ERROR = "Purchases-AuthenticationError";
+    private static final String ACCESS_TOKEN_UPDATED = "Purchases-AccessTokenUpdated";
 
     @Nullable
     private Context applicationContext;
@@ -127,11 +130,12 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                 Boolean diagnosticsEnabled = call.argument("diagnosticsEnabled");
                 String preferredUILocaleOverride = call.argument("preferredUILocaleOverride");
                 String deviceIdentifierCollectionMode = call.argument("deviceIdentifierCollectionMode");
+                Boolean iamEnabled = call.argument("iamEnabled");
                 setupPurchases(apiKey, appUserId, purchasesAreCompletedBy, useAmazon,
                         shouldShowInAppMessagesAutomatically, verificationMode,
                         pendingTransactionsForPrepaidPlansEnabled,
                         automaticDeviceIdentifierCollectionEnabled, diagnosticsEnabled,
-                        preferredUILocaleOverride, deviceIdentifierCollectionMode, result);
+                        preferredUILocaleOverride, deviceIdentifierCollectionMode, iamEnabled, result);
                 break;
             case "setAllowSharingStoreAccount":
                 Boolean allowSharing = call.argument("allowSharing");
@@ -200,6 +204,13 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                 break;
             case "logOut":
                 logOut(result);
+                break;
+            case "logInWithIdentity":
+                Map<String, Object> identity = call.argument("identity");
+                logInWithIdentity(identity, result);
+                break;
+            case "getCurrentAccessToken":
+                getCurrentAccessToken(result);
                 break;
             case "setDebugLogsEnabled":
                 boolean enabled = call.argument("enabled") != null && (boolean) call.argument("enabled");
@@ -455,6 +466,7 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
             @Nullable Boolean diagnosticsEnabled,
             @Nullable String preferredUILocaleOverride,
             @Nullable String deviceIdentifierCollectionMode,
+            @Nullable Boolean iamEnabled,
             final Result result) {
         if (this.applicationContext != null) {
             PlatformInfo platformInfo = new PlatformInfo(PLATFORM_NAME, PLUGIN_VERSION);
@@ -476,11 +488,17 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                     diagnosticsEnabled,
                     automaticDeviceIdentifierCollectionEnabled,
                     preferredUILocaleOverride,
-                    null,
-                    null,
+                    null, // galaxyBillingMode
+                    iamEnabled,
                     deviceIdentifierCollectionMode);
 
             setUpdatedCustomerInfoListener();
+            // Reconfiguring without IAM drops a listener left from an earlier configure.
+            if (iamEnabled != null && iamEnabled) {
+                setAuthenticationListener();
+            } else {
+                AuthenticationKt.removeAuthenticationListener();
+            }
             result.success(null);
         } else {
             result.error(
@@ -500,6 +518,21 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                     }
             );
         });
+    }
+
+    private void setAuthenticationListener() {
+        AuthenticationKt.setAuthenticationListener(
+                errorContainer -> {
+                    invokeChannelMethodOnUiThread(AUTHENTICATION_ERROR, errorContainer.getInfo());
+                    return Unit.INSTANCE;
+                },
+                accessToken -> {
+                    Map<String, Object> arguments = new HashMap<>();
+                    arguments.put("accessToken", accessToken);
+                    invokeChannelMethodOnUiThread(ACCESS_TOKEN_UPDATED, arguments);
+                    return Unit.INSTANCE;
+                }
+        );
     }
 
     @SuppressWarnings("deprecation")
@@ -642,6 +675,28 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
 
     private void logIn(String appUserID, final Result result) {
         CommonKt.logIn(appUserID, getOnResult(result));
+    }
+
+    private void logInWithIdentity(@Nullable Map<String, Object> identity, final Result result) {
+        if (rejectIfNotConfigured(result)) return;
+        AuthenticationKt.logInWithIdentity(identity != null ? identity : new HashMap<>(), getOnResult(result));
+    }
+
+    private void getCurrentAccessToken(final Result result) {
+        if (rejectIfNotConfigured(result)) return;
+        result.success(AuthenticationKt.getCurrentAccessToken());
+    }
+
+    // Fails the call instead of crashing when the SDK isn't configured yet.
+    private boolean rejectIfNotConfigured(final Result result) {
+        if (Purchases.isConfigured()) {
+            return false;
+        }
+        result.error(
+                String.valueOf(PurchasesErrorCode.ConfigurationError.getCode()),
+                "Purchases must be configured before calling this method.",
+                null);
+        return true;
     }
 
     private void setDebugLogsEnabled(boolean enabled, final Result result) {

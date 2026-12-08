@@ -189,6 +189,8 @@ class PurchasesFlutterPlugin {
         case 'generateRewardVerificationToken':
         case 'pollRewardVerification':
         case 'syncPurchasesForResult':
+        case 'logInWithIdentity':
+        case 'getCurrentAccessToken':
           throw UnsupportedPlatformException();
 
         default:

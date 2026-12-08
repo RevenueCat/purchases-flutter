@@ -106,6 +106,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -141,6 +143,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -190,6 +194,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -226,6 +232,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -395,6 +403,93 @@ void main() {
     } on PlatformException catch (e) {
       fail('there was an exception $e');
     }
+  });
+
+  test('configure passes IAM settings', () async {
+    await Purchases.configure(
+      PurchasesConfiguration('api_key')
+        ..iamEnabled = true
+        ..keychainAccessGroup = 'group.com.revenuecat.test',
+    );
+    final arguments = log.single.arguments as Map;
+    expect(log.single.method, 'setupPurchases');
+    expect(arguments['iamEnabled'], true);
+    expect(arguments['keychainAccessGroup'], 'group.com.revenuecat.test');
+  });
+
+  test('logInWithIdentity sends the identity and parses CustomerInfo',
+      () async {
+    response = mockCustomerInfoResponse;
+    final customerInfo = await Purchases.logInWithIdentity(
+      const IdentityCredential(
+        source: IdentitySource.signInWithApple,
+        token: 'id_token',
+      ),
+    );
+    expect(customerInfo, CustomerInfo.fromJson(mockCustomerInfoResponse));
+    expect(log, <Matcher>[
+      isMethodCall(
+        'logInWithIdentity',
+        arguments: {
+          'identity': {'source': 'apple', 'token': 'id_token'},
+        },
+      ),
+    ]);
+  });
+
+  test('logInWithIdentity sends the Facebook email', () async {
+    response = mockCustomerInfoResponse;
+    await Purchases.logInWithIdentity(
+      const IdentityCredential(
+        source: IdentitySource.facebook,
+        token: 'fb_token',
+        email: 'user@example.com',
+      ),
+    );
+    expect(log, <Matcher>[
+      isMethodCall(
+        'logInWithIdentity',
+        arguments: {
+          'identity': {
+            'source': 'facebook',
+            'token': 'fb_token',
+            'email': 'user@example.com',
+          },
+        },
+      ),
+    ]);
+  });
+
+  test('logInWithIdentity throws when the native call fails', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      throw PlatformException(code: '11', message: 'Invalid credentials');
+    });
+    await expectLater(
+      Purchases.logInWithIdentity(
+        const IdentityCredential(source: IdentitySource.oidc, token: 't'),
+      ),
+      throwsA(isA<PlatformException>()),
+    );
+  });
+
+  test('IdentitySource values match the native raw values', () {
+    expect(IdentitySource.signInWithApple.value, 'apple');
+    expect(IdentitySource.oidc.value, 'oidc');
+    expect(IdentitySource.google.value, 'google');
+    expect(IdentitySource.firebase.value, 'firebase');
+    expect(IdentitySource.facebook.value, 'facebook');
+  });
+
+  test('getCurrentAccessToken returns the native token', () async {
+    response = 'access_token';
+    expect(await Purchases.getCurrentAccessToken(), 'access_token');
+    expect(log, <Matcher>[
+      isMethodCall('getCurrentAccessToken', arguments: null),
+    ]);
+
+    response = null;
+    expect(await Purchases.getCurrentAccessToken(), isNull);
   });
 
   test('logOut calls successfully', () async {
@@ -1830,6 +1925,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -1864,6 +1961,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -1899,6 +1998,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -1953,6 +2054,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -1986,6 +2089,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -2134,6 +2239,8 @@ void main() {
             'preferredUILocaleOverride': 'de_DE',
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -2167,6 +2274,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': false,
             'enableExternalPurchasesInSimulator': true,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
@@ -2201,6 +2310,8 @@ void main() {
             'preferredUILocaleOverride': null,
             'useExternalPurchaseCustomLinks': true,
             'enableExternalPurchasesInSimulator': false,
+            'iamEnabled': false,
+            'keychainAccessGroup': null,
           },
         ),
       ],
