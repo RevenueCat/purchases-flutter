@@ -61,7 +61,7 @@ lane :bump do |options|
     versions_file_path: versions_path,
     is_prerelease: options[:is_prerelease],
     include_purchases_js: true,
-    omit_pr_references_in_changelog_files: true
+    public_repo_name: public_repo_name
   )
   update_hybrids_versions_file(
     versions_file_path: versions_path,
@@ -101,7 +101,7 @@ lane :hotfix do |options|
     changelog_path: changelog_path,
     files_to_update: files_with_version_number,
     repo_name: internal_repo_name,
-    omit_pr_references_in_changelog_files: true,
+    public_repo_name: public_repo_name,
     dry_run: options[:dry_run]
   )
 end
