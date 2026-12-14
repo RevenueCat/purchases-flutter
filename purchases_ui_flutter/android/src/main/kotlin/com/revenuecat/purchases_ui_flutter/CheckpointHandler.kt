@@ -5,13 +5,13 @@ import com.revenuecat.purchases.hybridcommon.ui.completePaywallPresentation
 import com.revenuecat.purchases.hybridcommon.ui.detachCheckpoint
 import com.revenuecat.purchases.hybridcommon.ui.presentCheckpoint
 import com.revenuecat.purchases.hybridcommon.ui.resolveErrorDialog
-import com.revenuecat.purchases.ui.revenuecatui.InviteOnlyCheckpointsAPI
+import com.revenuecat.purchases.ui.revenuecatui.ExperimentalPreviewRevenueCatUIPurchasesAPI
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 /** Owns checkpoint bridge callbacks independently of customer center callbacks. All calls run on the main thread. */
-@OptIn(InviteOnlyCheckpointsAPI::class)
+@OptIn(ExperimentalPreviewRevenueCatUIPurchasesAPI::class)
 internal class CheckpointHandler(messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
     private val channel = MethodChannel(messenger, "com.revenuecat.purchasesui/Checkpoints")
     private var disposed = false

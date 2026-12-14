@@ -13,6 +13,8 @@ import 'package:purchases_flutter/models/store_transaction.dart';
 // ignore_for_file: deprecated_member_use
 // ignore_for_file: prefer_const_literals_to_create_immutables
 class _PurchasesFlutterApiTest {
+  // Experimental Checkpoints remain available through the public UI export.
+  // Dart requires no annotation or opt-in, as with the core IAM APIs.
   void _checkCheckpoint() {
     void Function() remove1 = RevenueCatUI.checkpoint(
       "upgrade",

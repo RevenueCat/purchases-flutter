@@ -215,6 +215,9 @@ class RevenueCatUI {
     }
   }
 
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
   /// Registers that [identifier] was hit. Depending on the checkpoint's
   /// targeting rules, this may present a flow built in the RevenueCat dashboard
   /// (often a paywall) with the native SDK's UI.
@@ -236,9 +239,6 @@ class RevenueCatUI {
   /// logs that error and skips [onPassed]. On platforms other than iOS and
   /// Android, this method throws [UnsupportedError] synchronously.
   ///
-  /// **Experimental:** Checkpoints are an invite-only API and may change or be
-  /// removed in a future release without a major version bump.
-  ///
   /// @param [identifier] The checkpoint identifier, as configured in the RevenueCat dashboard.
   /// @param [onPassed] Called with the [CheckpointResult] when the checkpoint passes.
   /// @param [params] Optional per-call parameters, such as custom variables and the presentation mode.
@@ -258,6 +258,9 @@ class RevenueCatUI {
 
   static final _checkpointHandler = CheckpointMethodHandler(_methodChannel);
 
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
   /// Sets the default app-owned presenter for future checkpoints. Each call
   /// captures its presenter. Pass null to restore native presentation.
   /// A per-call presenter overrides this default for the selected offering.

@@ -63,11 +63,11 @@ await RevenueCatUI.presentCustomerCenter();
 
 Or display inline using the `CustomerCenterView` widget. See the [CustomerCenterView implementation](./lib/views/customer_center_view.dart) for full API details and callback options.
 
-## Checkpoints (experimental, invite-only)
+## Checkpoints (Experimental)
 
-> **Experimental:** The checkpoints API is experimental and may change or be removed in a future release without a major version bump.
+> **Experimental**: This API is experimental and may be changed or removed in a future update.
 
-Checkpoints let you gate navigation with flows (often paywalls) defined in the RevenueCat dashboard. They require access to the native SDKs' invite-only checkpoints API, iOS 15+ or Android, and Purchases to be configured.
+Checkpoints let you gate navigation with flows (often paywalls) defined in the RevenueCat dashboard. Targeting by Checkpoint is in public beta. Configure Purchases with RevenueCat completing purchases before calling `checkpoint()` on iOS 15+ or Android API level 24+.
 
 ```dart
 final removeCallback = RevenueCatUI.checkpoint(

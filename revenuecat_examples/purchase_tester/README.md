@@ -25,6 +25,10 @@ separate [`ads_tester`](../ads_tester/README.md) app.
 
 ## Present a checkpoint paywall in a Flutter route
 
+**Experimental**: This API is experimental and may be changed or removed in a future update. Import `package:purchases_ui_flutter/purchases_ui_flutter.dart`; no Dart opt-in is required.
+
+Targeting by Checkpoint is in public beta. Run this example on iOS 15+ or Android API level 24+ and configure Purchases with RevenueCat completing purchases before calling `checkpoint()`.
+
 Set `paywallPresenter` and `errorDialogFactory` together to customize both for one checkpoint, including synchronization errors after the paywall completes. This example hosts `PaywallView` in an app-owned Flutter route; you can replace it with your own purchase UI.
 
 ```dart

@@ -61,7 +61,7 @@ class _CheckpointsScreenState extends State<CheckpointsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Checkpoints')),
+      appBar: AppBar(title: const Text('Checkpoints (Experimental)')),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

@@ -7,13 +7,16 @@ import 'package:purchases_flutter/models/store_product_wrapper.dart';
 
 import 'custom_variable_value.dart';
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// Callback invoked when the user passes a checkpoint.
 typedef CheckpointPassed = void Function(CheckpointResult result);
 
-/// Per-call parameters for [RevenueCatUI.checkpoint].
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
 ///
-/// Checkpoints are an experimental, invite-only API and may change or be
-/// removed in a future release without a major version bump.
+/// Per-call parameters for [RevenueCatUI.checkpoint].
 final class CheckpointParams {
   /// Custom variables a checkpoint's targeting rules are evaluated against,
   /// readable as `custom.<key>`. They are also rendered by the presented
@@ -66,6 +69,9 @@ final class CheckpointParams {
       'CheckpointParams(customVariables: $customVariables, presentationMode: $presentationMode, paywallPresenter: $paywallPresenter, errorDialogFactory: $errorDialogFactory)';
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// Controls how the SDK presents the flow selected by a checkpoint.
 ///
 /// Uses a private constructor with static constants so that new values can
@@ -95,6 +101,9 @@ final class FlowPresentationMode {
   String toString() => _value;
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// What a checkpoint reports once the user is allowed to continue.
 final class CheckpointResult {
   /// What the user obtained in the flow the checkpoint presented. Null when
@@ -122,6 +131,9 @@ final class CheckpointResult {
   String toString() => 'CheckpointResult(flow: $flow, customer: $customer)';
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// What the user obtained while going through the flow a checkpoint presented.
 final class FlowResult {
   /// The entitlements the user obtained. Empty when they obtained none.
@@ -151,6 +163,9 @@ final class FlowResult {
       'FlowResult(obtainedEntitlements: $obtainedEntitlements, obtainedProducts: $obtainedProducts)';
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// An entitlement the user obtained during a checkpoint.
 final class ObtainedEntitlement {
   /// The entitlement as it stands after the checkpoint.
@@ -170,6 +185,9 @@ final class ObtainedEntitlement {
   String toString() => 'ObtainedEntitlement($entitlementInfo)';
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// A product the user obtained during a checkpoint.
 final class ObtainedProduct {
   /// The product the user obtained.
@@ -196,6 +214,9 @@ bool _mapEquals<K, V>(Map<K, V>? a, Map<K, V>? b) {
   return true;
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// Presents a checkpoint-selected offering. Dismiss the app-owned UI before
 /// calling completion. Completion is honored at most once. A returned future
 /// does not complete presentation; throwing or failing the future backs out.
@@ -204,11 +225,17 @@ typedef PaywallPresenter = FutureOr<void> Function(
   void Function(PaywallPresentationResult result) completion,
 );
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// Chooses how the SDK handles an error, including purchase synchronization
 /// errors after a custom presenter completes. A pending future delays handling.
 typedef CheckpointErrorDialogFactory = FutureOr<CheckpointErrorDialogOutcome>
     Function(CheckpointError error);
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// Parameters for an app-owned checkpoint paywall.
 final class PaywallPresentationParams {
   final String checkpointIdentifier;
@@ -248,6 +275,9 @@ final class PaywallPresentationParams {
   }
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// How an app-owned checkpoint paywall ended. New values may be added.
 final class PaywallPresentationResult {
   final String _value;
@@ -266,6 +296,9 @@ final class PaywallPresentationResult {
   String toString() => _value;
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// The kind of checkpoint failure. New values may be added.
 final class CheckpointErrorKind {
   final String _value;
@@ -288,6 +321,9 @@ final class CheckpointErrorKind {
   String toString() => _value;
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// An error for which the SDK requests a dialog decision.
 final class CheckpointError {
   final CheckpointErrorKind kind;
@@ -309,6 +345,9 @@ final class CheckpointError {
       );
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// Content shown by the native error dialog. Both strings must be non-empty.
 final class CheckpointErrorDialog {
   final String message;
@@ -320,6 +359,9 @@ final class CheckpointErrorDialog {
   });
 }
 
+/// **Experimental**: This API is experimental and may be changed or removed
+/// in a future update.
+///
 /// What the SDK should do with a checkpoint error.
 final class CheckpointErrorDialogOutcome {
   final String _type;

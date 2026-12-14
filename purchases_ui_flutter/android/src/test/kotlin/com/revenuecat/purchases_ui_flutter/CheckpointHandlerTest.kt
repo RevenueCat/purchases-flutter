@@ -4,7 +4,7 @@ import com.revenuecat.purchases.hybridcommon.ui.CheckpointListener
 import com.revenuecat.purchases.hybridcommon.ui.detachCheckpoint
 import com.revenuecat.purchases.hybridcommon.ui.invalidateCheckpointPresentations
 import com.revenuecat.purchases.hybridcommon.ui.presentCheckpoint
-import com.revenuecat.purchases.ui.revenuecatui.InviteOnlyCheckpointsAPI
+import com.revenuecat.purchases.ui.revenuecatui.ExperimentalPreviewRevenueCatUIPurchasesAPI
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.mockk.every
@@ -19,7 +19,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
-@OptIn(InviteOnlyCheckpointsAPI::class)
+@OptIn(ExperimentalPreviewRevenueCatUIPurchasesAPI::class)
 class CheckpointHandlerTest {
     private val listener = slot<CheckpointListener>()
     private val result = mockk<MethodChannel.Result>(relaxed = true)
