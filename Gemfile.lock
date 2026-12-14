@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/RevenueCat/fastlane-plugin-revenuecat_internal
-  revision: 5e8b189fea98a165a0266b7e2872d9f6a81b1df8
-  tag: v0.6.0
+  revision: 73480d6926cc3ee507e70adc809d22fe8c259ebe
+  tag: v0.7.0
   specs:
-    fastlane-plugin-revenuecat_internal (0.6.0)
+    fastlane-plugin-revenuecat_internal (0.7.0)
       nokogiri
       rest-client
 
@@ -291,7 +291,7 @@ GEM
     mime-types (3.7.1)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
-    mime-types-data (3.2026.1202)
+    mime-types-data (3.2026.1209)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
     minitest (5.27.0)
