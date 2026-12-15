@@ -1,5 +1,9 @@
 # purchases-flutter — Development Guidelines
 
+## Where to make changes
+
+RevenueCat employees should make SDK changes in [`RevenueCat/purchases`](https://github.com/RevenueCat/purchases). External contributors should open pull requests in [`RevenueCat/purchases-flutter`](https://github.com/RevenueCat/purchases-flutter).
+
 ## Project Overview
 
 RevenueCat's official Flutter SDK for in-app purchases and subscriptions. This plugin wraps the native iOS and Android SDKs, providing a unified Dart API for Flutter apps.
