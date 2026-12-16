@@ -17,6 +17,7 @@ Trigger a pipeline on `main` in CircleCI with the parameters `action: bump` and 
 1. When the PR is approved, the `wait-for-pr-approval` job in CircleCI is approved automatically, and CircleCI tags the version once the release branch tests pass. If that does not happen, approve the job in CircleCI by hand, or tag the last commit in the release branch and push the tag.
 1. The rest will be performed automatically by CircleCI. If the automation fails, you can revert to manually calling `bundle exec fastlane release`.
 1. The release PR is merged automatically once the release is published. Merge the bump to the next snapshot version PR right after.
+1. If the release published a new package for the first time, transfer it to the `revenuecat.com` publisher at `https://pub.dev/packages/<package>/admin`. Danger fails on every PR until that is done.
 
 ### Hotfix releases
 To release a fix merged into `main` without releasing the rest of `main`, for example 3.9.1 when the latest is 4.0.0, or 4.0.1 while `main` is not ready to release:
