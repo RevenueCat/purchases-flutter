@@ -23,4 +23,6 @@ class StoreConfig {
 
   static bool isForAmazonAppstore() =>
       instance.store == Store.amazon;
+
+  static bool isForGalaxyStore() => instance.store == Store.galaxy;
 }

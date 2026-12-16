@@ -19,6 +19,7 @@ dependencies:
   # but we override these dependencies later so these are not the versions used.
   purchases_flutter: ^9.2.1
   purchases_ui_flutter: ^9.2.1
+  purchases_store_galaxy_flutter: ^9.2.1
 
 dev_dependencies:
   flutter_lints: ^1.0.4
@@ -32,13 +33,15 @@ dev_dependencies:
     sdk: flutter
 
 # See https://dart.dev/tools/pub/dependencies#dependency-overrides
-# `purchases_ui_flutter` depends on `purchases_flutter`.
-# This allows overriding both to use the local copy.
+# `purchases_ui_flutter` and `purchases_store_galaxy_flutter` depend on `purchases_flutter`.
+# This allows overriding all of them to use the local copy.
 dependency_overrides:
   purchases_flutter:
     path: ../../
   purchases_ui_flutter:
     path: ../../purchases_ui_flutter
+  purchases_store_galaxy_flutter:
+    path: ../../purchases_store_galaxy_flutter
 
 # For information on the generic Dart part of this file, see the
 # following page: https://www.dartlang.org/tools/pub/pubspec
