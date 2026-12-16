@@ -38,4 +38,5 @@ import 'package:api_tester/api_tests/models/web_purchase_redemption_api_test.dar
 import 'package:api_tester/api_tests/models/web_purchase_redemption_result_api_test.dart';
 import 'package:api_tester/api_tests/purchases_admob_flutter_api_test.dart';
 import 'package:api_tester/api_tests/purchases_flutter_api_test.dart';
+import 'package:api_tester/api_tests/purchases_store_galaxy_flutter_api_test.dart';
 import 'package:api_tester/api_tests/purchases_ui_flutter_api_test.dart';

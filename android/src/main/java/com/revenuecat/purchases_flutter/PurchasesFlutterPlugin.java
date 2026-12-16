@@ -66,6 +66,12 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
+    private static final String GALAXY_STORE = "GALAXY";
+    // Plugin class of the purchases_store_galaxy_flutter add-on. It is only present when the add-on, which brings
+    // in the native Galaxy Store dependency, is installed. Keep in sync with the add-on.
+    private static final String GALAXY_ADD_ON_PLUGIN_CLASS =
+            "com.revenuecat.purchases_store_galaxy_flutter.PurchasesStoreGalaxyFlutterPlugin";
+
     private static final String PLATFORM_NAME = "flutter";
     private static final String PLUGIN_VERSION = "12.3.0";
 
@@ -131,8 +137,10 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                 String preferredUILocaleOverride = call.argument("preferredUILocaleOverride");
                 String deviceIdentifierCollectionMode = call.argument("deviceIdentifierCollectionMode");
                 Boolean iamEnabled = call.argument("iamEnabled");
-                setupPurchases(apiKey, appUserId, purchasesAreCompletedBy, useAmazon,
-                        shouldShowInAppMessagesAutomatically, verificationMode,
+                String storeName = call.argument("store");
+                String galaxyBillingMode = call.argument("galaxyBillingMode");
+                setupPurchases(apiKey, appUserId, purchasesAreCompletedBy, useAmazon, storeName,
+                        galaxyBillingMode, shouldShowInAppMessagesAutomatically, verificationMode,
                         pendingTransactionsForPrepaidPlansEnabled,
                         automaticDeviceIdentifierCollectionEnabled, diagnosticsEnabled,
                         preferredUILocaleOverride, deviceIdentifierCollectionMode, iamEnabled, result);
@@ -460,6 +468,7 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
 
     private void setupPurchases(String apiKey, String appUserID,
             @Nullable String purchasesAreCompletedBy, @Nullable Boolean useAmazon,
+            @Nullable String storeName, @Nullable String galaxyBillingMode,
             @Nullable Boolean shouldShowInAppMessagesAutomatically, @Nullable String verificationMode,
             @Nullable Boolean pendingTransactionsForPrepaidPlansEnabled,
             @Nullable Boolean automaticDeviceIdentifierCollectionEnabled,
@@ -471,7 +480,17 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
         if (this.applicationContext != null) {
             PlatformInfo platformInfo = new PlatformInfo(PLATFORM_NAME, PLUGIN_VERSION);
             Store store = Store.PLAY_STORE;
-            if (useAmazon != null && useAmazon) {
+            if (GALAXY_STORE.equals(storeName)) {
+                if (!isGalaxyAddOnInstalled()) {
+                    result.error(
+                            String.valueOf(PurchasesErrorCode.ConfigurationError.getCode()),
+                            "The Galaxy Store requires the purchases_store_galaxy_flutter package. "
+                                    + "Add it and configure with GalaxyConfiguration.",
+                            null);
+                    return;
+                }
+                store = Store.GALAXY;
+            } else if (useAmazon != null && useAmazon) {
                 store = Store.AMAZON;
             }
 
@@ -488,7 +507,7 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                     diagnosticsEnabled,
                     automaticDeviceIdentifierCollectionEnabled,
                     preferredUILocaleOverride,
-                    null, // galaxyBillingMode
+                    galaxyBillingMode,
                     iamEnabled,
                     deviceIdentifierCollectionMode);
 
@@ -505,6 +524,15 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
                     String.valueOf(PurchasesErrorCode.UnknownError.getCode()),
                     "Purchases can't be setup. There is no Application context",
                     null);
+        }
+    }
+
+    private static boolean isGalaxyAddOnInstalled() {
+        try {
+            Class.forName(GALAXY_ADD_ON_PLUGIN_CLASS);
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
         }
     }
 

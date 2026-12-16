@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:purchases_flutter/src/galaxy_store_setup.dart';
 
 // ignore_for_file: deprecated_member_use_from_same_package
 
@@ -96,6 +97,8 @@ void main() {
             'purchasesAreCompletedBy': 'REVENUECAT',
             'userDefaultsSuiteName': null,
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'storeKitVersion': 'DEFAULT',
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
@@ -133,6 +136,8 @@ void main() {
             'purchasesAreCompletedBy': 'MY_APP',
             'userDefaultsSuiteName': null,
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'storeKitVersion': 'STOREKIT_2',
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
@@ -184,6 +189,8 @@ void main() {
             'purchasesAreCompletedBy': 'REVENUECAT',
             'userDefaultsSuiteName': null,
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'storeKitVersion': 'STOREKIT_1',
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
@@ -222,6 +229,8 @@ void main() {
             'purchasesAreCompletedBy': 'MY_APP',
             'userDefaultsSuiteName': null,
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'storeKitVersion': 'STOREKIT_2',
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
@@ -1916,6 +1925,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'STOREKIT_2',
             'useAmazon': true,
+            'store': 'AMAZON',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
@@ -1951,6 +1962,8 @@ void main() {
             'purchasesAreCompletedBy': 'REVENUECAT',
             'userDefaultsSuiteName': null,
             'useAmazon': true,
+            'store': 'AMAZON',
+            'galaxyBillingMode': null,
             'storeKitVersion': 'DEFAULT',
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
@@ -1989,6 +2002,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'DEFAULT',
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
@@ -2045,6 +2060,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'DEFAULT',
             'useAmazon': true,
+            'store': 'AMAZON',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
@@ -2060,6 +2077,36 @@ void main() {
         ),
       ],
     );
+  });
+
+  test('configure throws for Store.galaxy on a base configuration', () async {
+    await expectLater(
+      Purchases.configure(
+        PurchasesConfiguration('api_key')..store = Store.galaxy,
+      ),
+      throwsA(
+        isA<PlatformException>().having(
+          PurchasesErrorHelper.getErrorCode,
+          'error code',
+          PurchasesErrorCode.configurationError,
+        ),
+      ),
+    );
+    expect(log, isEmpty);
+  });
+
+  test('configure sends the Galaxy store setup attached by the add-on', () async {
+    final configuration = PurchasesConfiguration('api_key');
+    var billingMode = 'TEST';
+    galaxyStoreSetup[configuration] =
+        () => GalaxyStoreSetup(galaxyBillingMode: billingMode);
+    billingMode = 'ALWAYS_FAIL';
+
+    await Purchases.configure(configuration);
+
+    final arguments = log.single.arguments as Map;
+    expect(arguments['store'], 'GALAXY');
+    expect(arguments['galaxyBillingMode'], 'ALWAYS_FAIL');
   });
 
   test('configure with automaticDeviceIdentifierCollectionEnabled false', () async {
@@ -2080,6 +2127,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'DEFAULT',
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
@@ -2230,6 +2279,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'DEFAULT',
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
@@ -2265,6 +2316,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'DEFAULT',
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,
@@ -2301,6 +2354,8 @@ void main() {
             'userDefaultsSuiteName': null,
             'storeKitVersion': 'DEFAULT',
             'useAmazon': false,
+            'store': 'PLAY_STORE',
+            'galaxyBillingMode': null,
             'shouldShowInAppMessagesAutomatically': true,
             'entitlementVerificationMode': null,
             'pendingTransactionsForPrepaidPlansEnabled': false,

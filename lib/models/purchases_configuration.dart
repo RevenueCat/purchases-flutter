@@ -52,7 +52,11 @@ class PurchasesConfiguration {
   bool shouldShowInAppMessagesAutomatically = true;
 
   /// Required to configure the plugin to be used in the Amazon Appstore.
-  /// Values different to [Store.amazon] don't have any effect.
+  /// Values other than [Store.amazon] and [Store.galaxy] don't have any
+  /// effect. To use the Galaxy Store, configure with `GalaxyConfiguration`
+  /// from the purchases_store_galaxy_flutter package: [Purchases.configure]
+  /// throws a `PlatformException` if [Store.galaxy] is set without
+  /// using `GalaxyConfiguration`.
   Store? store;
 
   /// Verification strictness levels for [EntitlementInfo].

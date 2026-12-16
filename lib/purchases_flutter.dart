@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'object_wrappers.dart';
 import 'src/explicit_automatic_device_identifier_collection_enabled.dart';
+import 'src/galaxy_store_setup.dart';
 
 export 'object_wrappers.dart';
 
@@ -207,6 +208,26 @@ class Purchases {
       }
     }
 
+    final galaxySetup = galaxyStoreSetup[purchasesConfiguration]?.call();
+    if (galaxySetup == null &&
+        purchasesConfiguration.store == Store.galaxy) {
+      throw PlatformException(
+        code: '${PurchasesErrorCode.configurationError.index}',
+        message:
+            'Store.galaxy can only be used through GalaxyConfiguration. To use the Galaxy Store, '
+            'add the purchases_store_galaxy_flutter package and configure the SDK with GalaxyConfiguration.',
+      );
+    }
+
+    final String store;
+    if (galaxySetup != null) {
+      store = 'GALAXY';
+    } else if (purchasesConfiguration.store == Store.amazon) {
+      store = 'AMAZON';
+    } else {
+      store = 'PLAY_STORE';
+    }
+
     await _channel.invokeMethod(
       'setupPurchases',
       {
@@ -216,6 +237,8 @@ class Purchases {
         'userDefaultsSuiteName': purchasesConfiguration.userDefaultsSuiteName,
         'storeKitVersion': storeKitVersionToUse.name,
         'useAmazon': purchasesConfiguration.store == Store.amazon,
+        'store': store,
+        'galaxyBillingMode': galaxySetup?.galaxyBillingMode,
         'shouldShowInAppMessagesAutomatically':
             purchasesConfiguration.shouldShowInAppMessagesAutomatically,
         'entitlementVerificationMode':
