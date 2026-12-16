@@ -30,6 +30,8 @@ files_with_version_number = {
     './purchases_ui_flutter/macos/purchases_ui_flutter.podspec' => ['s.version          = \'{x}\''],
     './purchases_ui_flutter/android/build.gradle' => ['version \'{x}\''],
     './purchases_admob_flutter/pubspec.yaml' => ['version: {x}', 'purchases_flutter: ^{x}'],
+    './purchases_store_galaxy_flutter/pubspec.yaml' => ['version: {x}', 'purchases_flutter: ^{x}'],
+    './purchases_store_galaxy_flutter/android/build.gradle' => ['version \'{x}\''],
     './lib/web/purchases_flutter_web.dart' => ['_pluginVersion = \'{x}\''],
 }
 
@@ -108,11 +110,13 @@ end
 
 desc "Create release"
 lane :release do |options|
-  # Remove purchases_ui_flutter and purchases_admob_flutter so they're not included in the release of the main SDK
+  # Remove purchases_ui_flutter, purchases_admob_flutter and purchases_store_galaxy_flutter so they're not included
+  # in the release of the main SDK
   # Can't use .pubignore because it causes files to not be found when trying to
-  # deploy purchases_ui_flutter / purchases_admob_flutter
+  # deploy purchases_ui_flutter / purchases_admob_flutter / purchases_store_galaxy_flutter
   sh('rm', '-rf', 'purchases_ui_flutter')
   sh('rm', '-rf', 'purchases_admob_flutter')
+  sh('rm', '-rf', 'purchases_store_galaxy_flutter')
   Dir.chdir('..') do
     sh('flutter', 'pub', 'publish', '--dry-run')
   end
@@ -140,6 +144,17 @@ lane :release_purchases_admob_flutter do |options|
   end
   setup_credentials_file
   Dir.chdir('../purchases_admob_flutter') do
+    sh('flutter', 'pub', 'publish', '--force')
+  end
+end
+
+desc "Create purchases_store_galaxy_flutter release"
+lane :release_purchases_store_galaxy_flutter do |options|
+  Dir.chdir('../purchases_store_galaxy_flutter') do
+    sh('flutter', 'pub', 'publish', '--dry-run')
+  end
+  setup_credentials_file
+  Dir.chdir('../purchases_store_galaxy_flutter') do
     sh('flutter', 'pub', 'publish', '--force')
   end
 end
@@ -206,6 +221,7 @@ lane :update_hybrid_common do |options|
       'purchases_ui_flutter/ios/purchases_ui_flutter/Package.swift' => ['.package(url: "https://github.com/RevenueCat/purchases-hybrid-common.git", exact: "{x}")'],
       'purchases_ui_flutter/macos/purchases_ui_flutter/Package.swift' => ['.package(url: "https://github.com/RevenueCat/purchases-hybrid-common.git", exact: "{x}")'],
       'purchases_ui_flutter/android/build.gradle' => ['ext.common_version = \'{x}\''],
+      'purchases_store_galaxy_flutter/android/build.gradle' => ['ext.common_version = \'{x}\''],
   }
 
   if dry_run
@@ -501,6 +517,11 @@ def get_phc_version
   android_phc_ui_version = android_ui_build_gradle_contents.match("ext.common_version = '(.*)'").captures[0]
   UI.user_error!("Android PHC UI version not found.") if android_phc_ui_version.nil?
 
+  android_galaxy_build_gradle_path = '../purchases_store_galaxy_flutter/android/build.gradle'
+  android_galaxy_build_gradle_contents = File.read(android_galaxy_build_gradle_path)
+  android_phc_galaxy_version = android_galaxy_build_gradle_contents.match("ext.common_version = '(.*)'").captures[0]
+  UI.user_error!("Android PHC Store Galaxy version not found.") if android_phc_galaxy_version.nil?
+
   ios_podspec_path = '../ios/purchases_flutter.podspec'
   ios_podspec_contents = File.read(ios_podspec_path)
   ios_phc_version = ios_podspec_contents.match("s.dependency 'PurchasesHybridCommon', '(.*)'").captures[0]
@@ -514,8 +535,9 @@ def get_phc_version
   versions_match =
     android_phc_version == ios_phc_version &&
     android_phc_version == android_phc_ui_version &&
+    android_phc_version == android_phc_galaxy_version &&
     ios_phc_version == ios_phc_ui_version
-  UI.user_error!("Android and iOS PHC (UI) versions don't match. Please make sure they match.") unless versions_match
+  UI.user_error!("Android and iOS PHC (UI, Store Galaxy) versions don't match. Please make sure they match.") unless versions_match
 
   ios_phc_version
 end

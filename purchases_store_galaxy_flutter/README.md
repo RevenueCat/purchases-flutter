@@ -27,4 +27,4 @@ await Purchases.configure(
 );
 ```
 
-`GalaxyConfiguration` is the only way to use the Galaxy Store: `Purchases.configure` throws a `PlatformException` with if `store` is set to `Store.galaxy` on a plain `PurchasesConfiguration`.
+`GalaxyConfiguration` is the only way to use the Galaxy Store: `Purchases.configure` throws a `PlatformException` if `store` is set to `Store.galaxy` on a plain `PurchasesConfiguration`.

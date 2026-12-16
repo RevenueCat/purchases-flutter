@@ -27,6 +27,9 @@
 /test/models/*reward*_test.dart @RevenueCat/ads
 /revenuecat_examples/ads_tester/ @RevenueCat/ads
 
+# Galaxy store
+/purchases_store_galaxy_flutter/ @RevenueCat/catforms
+
 # Version and dependency manifests, bumped by release and purchases-hybrid-common update automation
 /android/build.gradle @RevenueCat/sdk
 /ios/purchases_flutter.podspec @RevenueCat/sdk
@@ -38,6 +41,9 @@
 /purchases_ui_flutter/android/build.gradle @RevenueCat/sdk
 /purchases_ui_flutter/*/purchases_ui_flutter.podspec @RevenueCat/sdk
 /purchases_ui_flutter/*/purchases_ui_flutter/Package.swift @RevenueCat/sdk
+/purchases_store_galaxy_flutter/pubspec.yaml @RevenueCat/sdk
+/purchases_store_galaxy_flutter/CHANGELOG.md @RevenueCat/sdk
+/purchases_store_galaxy_flutter/android/build.gradle @RevenueCat/sdk
 
 # Public API surface: changes here should stay visible to the whole SDK team
 /api_tester/ @RevenueCat/sdk
