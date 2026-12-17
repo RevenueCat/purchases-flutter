@@ -7,7 +7,7 @@ compile = false
 [tools]
 java = "liberica-17.0.21.1+5"
 flutter = "3.44.2"
-ruby = "3.3.14"
+ruby = "3.4.13"
 # Only the agp9-smoke-test job uses this. Every other Android job builds through
 # Flutter's Gradle wrapper, which ignores it.
 gradle = "9.1.0"
