@@ -170,6 +170,101 @@ void main() {
     expect(results.single.customer.originalAppUserId, 'user');
   });
 
+  group('hasEntitlement through the checkpoint callback', () {
+    final obtainedFlow = {
+      'obtainedEntitlements': [
+        {'entitlementInfo': entitlementJson},
+      ],
+      'obtainedProducts': [
+        {'product': productJson},
+      ],
+    };
+
+    for (final scenario in [
+      (name: 'pre-existing active with no flow', flow: null, active: true),
+      (
+        name: 'pre-existing active with no obtained entitlements',
+        flow: {'obtainedEntitlements': [], 'obtainedProducts': []},
+        active: true,
+      ),
+      (name: 'newly active', flow: obtainedFlow, active: true),
+      (name: 'inactive', flow: null, active: false),
+      (
+        name: 'obtained but inactive in the customer snapshot',
+        flow: obtainedFlow,
+        active: false,
+      ),
+    ]) {
+      test(scenario.name, () async {
+        final results = <CheckpointResult>[];
+        final hasEntitlement = <bool>[];
+        RevenueCatUI.checkpoint('upgrade', (result) {
+          results.add(result);
+          hasEntitlement.add(result.hasEntitlement('pro'));
+        });
+
+        final entitlement = {...entitlementJson, 'isActive': scenario.active};
+        nativeReply.complete({
+          'customer': {
+            ...customerJson,
+            'entitlements': {
+              'all': {'pro': entitlement},
+              'active': {if (scenario.active) 'pro': entitlement},
+              'verification': 'NOT_REQUESTED',
+            },
+          },
+          'flow': scenario.flow,
+        });
+        await settle();
+
+        expect(hasEntitlement, [scenario.active]);
+        final result = results.single;
+        expect(
+          result.customer.entitlements.all['pro']!.isActive,
+          scenario.active,
+        );
+        for (final identifier in [
+          'missing',
+          'Pro',
+          ' pro',
+          'pro ',
+          'pro_monthly',
+          '',
+        ]) {
+          expect(
+            result.hasEntitlement(identifier),
+            isFalse,
+            reason: 'Must match an active entitlement identifier exactly',
+          );
+        }
+        expect(log, hasLength(1));
+      });
+    }
+
+    test('missing from the customer snapshot even when obtained', () async {
+      final hasEntitlement = <bool>[];
+      RevenueCatUI.checkpoint('upgrade', (result) {
+        hasEntitlement.add(result.hasEntitlement('pro'));
+      });
+
+      nativeReply.complete({
+        'customer': {
+          ...customerJson,
+          'entitlements': {
+            'all': <String, dynamic>{},
+            'active': <String, dynamic>{},
+            'verification': 'NOT_REQUESTED',
+          },
+        },
+        'flow': obtainedFlow,
+      });
+      await settle();
+
+      expect(hasEntitlement, [false]);
+      expect(log, hasLength(1));
+    });
+  });
+
   test('stops reporting once the callback is removed', () async {
     var calls = 0;
     final remove = RevenueCatUI.checkpoint('upgrade', (_) => calls++);

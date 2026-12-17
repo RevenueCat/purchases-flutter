@@ -88,6 +88,8 @@ final removeCallback = RevenueCatUI.checkpoint(
 
 The callback is called at most once, only when the checkpoint passes. `result.flow` is `null` when there was nothing to present, such as an unconfigured identifier or no matching rule. Backing out, a blocking failure, or another checkpoint owning presentation does not invoke the callback. Treat a checkpoint as a callback rather than a pending operation to await. The SDK handles error presentation.
 
+Use `result.hasEntitlement('pro')` to check whether an exact entitlement identifier is active in `result.customer`, including entitlements held before the checkpoint. It returns `false` for inactive or missing entitlements and does not fetch updated customer information.
+
 ### Custom checkpoint presenters
 
 When a checkpoint rule serves an Offering directly, the SDK uses the presenter from `CheckpointParams.paywallPresenter`, then the default registered with `RevenueCatUI.setPaywallPresenter`. Each checkpoint captures the default when called. If neither presenter is set, the SDK presents the paywall. Pass `null` to `setPaywallPresenter` to clear the default for future calls.

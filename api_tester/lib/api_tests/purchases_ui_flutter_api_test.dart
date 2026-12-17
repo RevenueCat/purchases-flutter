@@ -85,6 +85,7 @@ class _PurchasesFlutterApiTest {
   void _checkCheckpointTypes(CheckpointResult result, CheckpointPassed passed) {
     FlowResult? flow = result.flow;
     CustomerInfo customer = result.customer;
+    bool hasEntitlement = result.hasEntitlement('pro');
     List<ObtainedEntitlement>? entitlements = flow?.obtainedEntitlements;
     List<ObtainedProduct>? products = flow?.obtainedProducts;
     EntitlementInfo? entitlementInfo = entitlements?.first.entitlementInfo;

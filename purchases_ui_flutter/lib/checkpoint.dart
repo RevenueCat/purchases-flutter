@@ -116,6 +116,14 @@ final class CheckpointResult {
 
   const CheckpointResult(this.flow, this.customer);
 
+  /// Whether [identifier] exactly matches an active entitlement in [customer].
+  ///
+  /// Includes entitlements held before the checkpoint and those obtained during
+  /// it. Returns false for inactive or missing entitlements. Uses this result's
+  /// customer snapshot without fetching updated customer information.
+  bool hasEntitlement(String identifier) =>
+      customer.entitlements.active.containsKey(identifier);
+
   /// @nodoc
   factory CheckpointResult.fromJson(Map<String, dynamic> json) {
     final flow = json['flow'];
