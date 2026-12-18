@@ -1,20 +1,20 @@
 ## RevenueCat SDK
 ### ✨ New Features
-* feat(galaxy): support for the Galaxy Store via Will Taylor (@fire-at-will) ([RevenueCat/purchases#74](https://github.com/RevenueCat/purchases/pull/74))
+* feat(flutter): add CheckpointResult.hasEntitlement ([`4522ddb`](https://github.com/RevenueCat/purchases-flutter/commit/4522ddbade452493566ce4793986579e1dde39c0)) via Cesar de la Vega (@vegaro) ([RevenueCat/purchases#296](https://github.com/RevenueCat/purchases/pull/296))
 ### 📦 Dependency Updates
-* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.9.0 (flutter) ([`2f2a8f8`](https://github.com/RevenueCat/purchases-flutter/commit/2f2a8f8700781a1c8d7afd90e344fc21085f2301)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#262](https://github.com/RevenueCat/purchases/pull/262))
-* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.10.0 ([`99bddb1`](https://github.com/RevenueCat/purchases-flutter/commit/99bddb16ee1bf25eae0f9f0f08bd6e11b10cc0be)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#242](https://github.com/RevenueCat/purchases/pull/242))
-* \[RENOVATE\] Update dependency fastlane to v2.243.0 (flutter) ([`5638ccf`](https://github.com/RevenueCat/purchases-flutter/commit/5638ccfd77d0e009695f4709a00690e7ab1acb61)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#197](https://github.com/RevenueCat/purchases/pull/197))
+* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.12.0 ([`8dc2e30`](https://github.com/RevenueCat/purchases-flutter/commit/8dc2e30342718f2c0455e0041d897b8ee72e3c3b)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#361](https://github.com/RevenueCat/purchases/pull/361))
+  * [Android 11.10.1](https://github.com/RevenueCat/purchases-android/releases/tag/11.10.1)
+  * [iOS 5.112.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.112.0)
+  * [iOS 5.111.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.111.0)
+  * [Web 1.84.0](https://github.com/RevenueCat/purchases-js/releases/tag/1.84.0)
+* \[RENOVATE\] Update dependency revenuecat to v7 ([`20be625`](https://github.com/RevenueCat/purchases-flutter/commit/20be625073bf64b18abb069e5b5ff122b0f18e60)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#353](https://github.com/RevenueCat/purchases/pull/353))
+* \[RENOVATE\] Update dependency revenuecat to v6.8.0 ([`db6ebac`](https://github.com/RevenueCat/purchases-flutter/commit/db6ebac8ba2d5871bf288a8e0016c98b58487cce)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#319](https://github.com/RevenueCat/purchases/pull/319))
+* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.9.1 ([`4dc18fe`](https://github.com/RevenueCat/purchases-flutter/commit/4dc18fe29013f5ec6c3065ec5c13390ac057ee5e)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#290](https://github.com/RevenueCat/purchases/pull/290))
+* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.11.0 ([`ad8cd9e`](https://github.com/RevenueCat/purchases-flutter/commit/ad8cd9e2c91a73a6023529530b4a947118a58e6b)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#318](https://github.com/RevenueCat/purchases/pull/318))
 
 ### 🔄 Other Changes
-* other(ci): add support for the new galaxy module in CI via Will Taylor (@fire-at-will) ([RevenueCat/purchases#191](https://github.com/RevenueCat/purchases/pull/191))
-* other(galaxy): use galaxy store in flutter purchase tester app via Will Taylor (@fire-at-will) ([RevenueCat/purchases#75](https://github.com/RevenueCat/purchases/pull/75))
-* ci(flutter): verify pub.dev packages belong to the revenuecat.com publisher ([`9edbadb`](https://github.com/RevenueCat/purchases-flutter/commit/9edbadbecde80464020bf741576ee76768a72a13)) via Toni Rico (@tonidero) ([RevenueCat/purchases#256](https://github.com/RevenueCat/purchases/pull/256))
-* ci: remove the unused scheduled Maestro workflows ([`de74e9f`](https://github.com/RevenueCat/purchases-flutter/commit/de74e9f5fff9f95eca243be94c119a490c302c57)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#229](https://github.com/RevenueCat/purchases/pull/229))
-* ci: give every SDK's CircleCI schedules unique names ([`b141c7a`](https://github.com/RevenueCat/purchases-flutter/commit/b141c7a80145fba5da434a2c40a935526895b648)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#228](https://github.com/RevenueCat/purchases/pull/228))
-* ci: replace deprecated pipeline.trigger_source with pipeline.trigger.type ([`de08413`](https://github.com/RevenueCat/purchases-flutter/commit/de0841381acecea60b11eeed8bff547f7c84db12)) via Toni Rico (@tonidero) ([RevenueCat/purchases#221](https://github.com/RevenueCat/purchases/pull/221))
-* docs: clarify where to make SDK changes ([`4331c24`](https://github.com/RevenueCat/purchases-flutter/commit/4331c2429261b7d60f2216793b0d4b9c9549d573)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#182](https://github.com/RevenueCat/purchases/pull/182))
-* ci: run Renovate on every SDK folder via Álvaro Brey
-* ci: declare fastlane plugins in each SDK's Gemfile via Álvaro Brey
-* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.9.1 via RevenueCat Git Bot
-* ci(flutter): develop, export and release flutter from the monorepo via Álvaro Brey
+* ci: read the shared Danger rules from this repository ([`43a4f09`](https://github.com/RevenueCat/purchases-flutter/commit/43a4f099b5c37afe496f3ff092cb1f093f118f79)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#389](https://github.com/RevenueCat/purchases/pull/389))
+* chore: add gem checksums to every SDK Gemfile.lock ([`20bd179`](https://github.com/RevenueCat/purchases-flutter/commit/20bd179cf7261675141b761b4847af8ffa2902f7)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#355](https://github.com/RevenueCat/purchases/pull/355))
+* ci: bump the external PR notifications workflow ([`c0e0231`](https://github.com/RevenueCat/purchases-flutter/commit/c0e02316acd3693b43bee5bc4a40dd87e6e2f221)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#341](https://github.com/RevenueCat/purchases/pull/341))
+* chore(deps): update Fastlane and remove rb-readline workaround ([`80eba7b`](https://github.com/RevenueCat/purchases-flutter/commit/80eba7b3223cd3059792ff5b5832004835e11e57)) via Rick (@rickvdl) ([RevenueCat/purchases#278](https://github.com/RevenueCat/purchases/pull/278))
+* chore(ci): upgrade Ruby to 3.4.13 ([`8500223`](https://github.com/RevenueCat/purchases-flutter/commit/8500223051e5924c44b6cd6b11853dc63d8da856)) via Rick (@rickvdl) ([RevenueCat/purchases#257](https://github.com/RevenueCat/purchases/pull/257))
