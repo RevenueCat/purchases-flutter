@@ -5,6 +5,8 @@ import 'package:equatable/equatable.dart';
 /// a virtual currency, such as its current balance.
 class VirtualCurrency extends Equatable {
   /// The virtual currency's balance.
+  /// The maximum supported balance is 2,000,000,000 (two billion).
+  /// Negative balances are not supported.
   final int balance;
 
   /// The virtual currency's name.
