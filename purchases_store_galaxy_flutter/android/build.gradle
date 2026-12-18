@@ -2,7 +2,7 @@ group 'com.revenuecat.purchases_store_galaxy_flutter'
 version '12.5.0'
 
 buildscript {
-    ext.common_version = '21.13.0'
+    ext.common_version = '22.0.0'
     repositories {
         google()
         mavenCentral()
