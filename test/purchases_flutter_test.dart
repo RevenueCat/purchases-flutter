@@ -1018,6 +1018,41 @@ void main() {
     }
   });
 
+  test('purchase on mobile does not send web product change info', () async {
+    response = {
+      'productIdentifier': 'product.identifier',
+      'customerInfo': mockCustomerInfoResponse,
+      'transaction': mockStoreTransaction,
+    };
+    const mockStoreProduct = StoreProduct(
+      'com.revenuecat.lifetime',
+      'description',
+      'lifetime (PurchasesSample)',
+      199.99,
+      '\$199.99',
+      'USD',
+    );
+    const mockPackage = Package(
+      '\$rc_lifetime',
+      PackageType.lifetime,
+      mockStoreProduct,
+      PresentedOfferingContext('main', null, null),
+    );
+    await Purchases.purchase(
+      PurchaseParams.package(
+        mockPackage,
+        productChangeInfo: const StoreProductChangeInfo('old_product_id'),
+        webProductChangeInfo: const WebBillingProductChangeInfo(
+          subscriptionId: 'sub_monthly',
+          subscriberToken: 'subscriber-token',
+        ),
+      ),
+    );
+
+    expect(log.single.arguments.containsKey('webProductChangeInfo'), isFalse);
+    expect(log.single.arguments['googleOldProductIdentifier'], 'old_product_id');
+  });
+
   test('purchase calls successfully with package and minimum params', () async {
     try {
       response = {

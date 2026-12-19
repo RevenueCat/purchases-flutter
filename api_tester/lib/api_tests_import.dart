@@ -34,6 +34,7 @@ import 'package:api_tester/api_tests/models/subscription_info_wrapper_api_test.d
 import 'package:api_tester/api_tests/models/subscription_option_wrapper_api_test.dart';
 import 'package:api_tester/api_tests/models/virtual_currencies_api_test.dart';
 import 'package:api_tester/api_tests/models/virtual_currency_api_test.dart';
+import 'package:api_tester/api_tests/models/web_billing_product_change_api_test.dart';
 import 'package:api_tester/api_tests/models/web_purchase_redemption_api_test.dart';
 import 'package:api_tester/api_tests/models/web_purchase_redemption_result_api_test.dart';
 import 'package:api_tester/api_tests/purchases_admob_flutter_api_test.dart';
