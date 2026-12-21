@@ -226,8 +226,9 @@ class RevenueCatUI {
   /// checkpoint. It is not called when the user backs out, when a blocking
   /// error occurs, or when another checkpoint already owns presentation. Treat
   /// a checkpoint as a callback rather than a pending operation to await. The
-  /// SDK handles error presentation; [CheckpointParams.errorDialogFactory] can
-  /// customize the content, select the default dialog, or suppress it.
+  /// SDK handles error presentation. Set the factory with
+  /// [setErrorDialogFactory] or [CheckpointParams.errorDialogFactory]
+  /// to customize the content, select the default dialog, or suppress it.
   ///
   /// Returns a function that removes the callback. Call it when the owning
   /// screen is disposed; removing the callback does not dismiss a flow that is
@@ -267,6 +268,19 @@ class RevenueCatUI {
   /// Requires iOS 15+ or Android when a checkpoint is called.
   static void setPaywallPresenter(PaywallPresenter? presenter) {
     _checkpointHandler.paywallPresenter = presenter;
+  }
+
+  /// **Experimental**: This API is experimental and may be changed or removed
+  /// in a future update.
+  ///
+  /// Registers or replaces the default error dialog factory for future
+  /// [checkpoint] calls. Pass null to clear it. Each call captures its factory,
+  /// so replacing or clearing the default leaves calls in progress unaffected.
+  /// A per-call [CheckpointParams.errorDialogFactory] overrides this factory.
+  static void setErrorDialogFactory(
+    CheckpointErrorDialogFactory? factory,
+  ) {
+    _checkpointHandler.errorDialogFactory = factory;
   }
 
   /// Presents the customer center modally using the native SDKs.

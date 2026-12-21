@@ -63,6 +63,8 @@ class _PurchasesFlutterApiTest {
     }
 
     CheckpointErrorDialogFactory typedFactory = factory;
+    RevenueCatUI.setErrorDialogFactory(typedFactory);
+    RevenueCatUI.setErrorDialogFactory(null);
     final params = CheckpointParams(
       paywallPresenter: presenter,
       errorDialogFactory: typedFactory,

@@ -18,6 +18,7 @@ class CheckpointMethodHandler {
       '${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(1 << 32)}';
   int _nextCallId = 0;
   PaywallPresenter? paywallPresenter;
+  CheckpointErrorDialogFactory? errorDialogFactory;
 
   CheckpointMethodHandler(this._mainChannel) {
     _channel.setMethodCallHandler(_handleMethodCall);
@@ -33,7 +34,7 @@ class CheckpointMethodHandler {
     final call = _CheckpointCall(
       onPassed,
       params.paywallPresenter ?? paywallPresenter,
-      params.errorDialogFactory,
+      params.errorDialogFactory ?? errorDialogFactory,
     );
     _calls[callId] = call;
     // Native only replies when the checkpoint passes or cannot start. Retain

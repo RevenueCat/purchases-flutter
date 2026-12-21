@@ -109,17 +109,19 @@ Call completion exactly once, after dismissing the app-owned UI. Both `continued
 
 ### Custom error dialogs
 
-Set `CheckpointParams.errorDialogFactory` to customize error dialogs for one checkpoint. It works with both native and custom paywall presenters, including when purchase synchronization fails after a paywall closes.
+Use `RevenueCatUI.setErrorDialogFactory` to register a shared factory for future `RevenueCatUI.checkpoint` calls. Register another factory to replace it, or pass `null` to clear it. Each checkpoint captures its factory when called, so replacement and clearing leave calls in progress unaffected.
+
+Set `CheckpointParams.errorDialogFactory` to override the shared factory for one checkpoint. Omitting it or passing `null` inherits the shared factory. Custom error dialog factories work with native and custom paywall presenters, including when purchase synchronization fails after a paywall closes.
 
 ```dart
-params: CheckpointParams(
-  errorDialogFactory: (_) => const CheckpointErrorDialogOutcome.show(
+RevenueCatUI.setErrorDialogFactory(
+  (_) => const CheckpointErrorDialogOutcome.show(
     CheckpointErrorDialog(
       message: 'Please try again.',
       primaryButtonTitle: 'OK',
     ),
   ),
-),
+);
 ```
 
 The SDK presents the dialog. Return `CheckpointErrorDialogOutcome.useDefault()` for the SDK's dialog or `CheckpointErrorDialogOutcome.suppress()` to skip it. Factories can return a future. If the factory throws, its future fails, or the dialog content is empty, the SDK shows its default dialog.

@@ -31,6 +31,7 @@ final class CheckpointParams {
   final PaywallPresenter? paywallPresenter;
 
   /// Chooses custom error dialog content, the default dialog, or no dialog.
+  /// Null inherits the registered factory at call time.
   /// The SDK owns dialog presentation and acknowledgement. May be asynchronous;
   /// throwing or returning invalid content uses the SDK's default dialog.
   final CheckpointErrorDialogFactory? errorDialogFactory;

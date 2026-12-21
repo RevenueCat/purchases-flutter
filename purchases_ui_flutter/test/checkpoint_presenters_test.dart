@@ -80,6 +80,7 @@ void main() {
       remove();
     }
     RevenueCatUI.setPaywallPresenter(null);
+    RevenueCatUI.setErrorDialogFactory(null);
     await settle();
     messenger.setMockMethodCallHandler(mainChannel, null);
     messenger.setMockMethodCallHandler(callbacks, null);
@@ -251,6 +252,88 @@ void main() {
     });
   });
 
+  test(
+    'captures the registered error factory at each checkpoint invocation',
+    () async {
+      final called = <String>[];
+      RevenueCatUI.setErrorDialogFactory((_) {
+        called.add('first');
+        return const CheckpointErrorDialogOutcome.suppress();
+      });
+      removers.add(RevenueCatUI.checkpoint('upgrade', (_) {}));
+      final first = starts.last.arguments['callId'] as String;
+
+      RevenueCatUI.setErrorDialogFactory((_) async {
+        called.add('second');
+        return const CheckpointErrorDialogOutcome.useDefault();
+      });
+      final second = start(factory: null);
+      RevenueCatUI.setErrorDialogFactory(null);
+      start();
+      expect(starts.map((call) => call.arguments['hasErrorDialogFactory']), [
+        true,
+        true,
+        false,
+      ]);
+
+      await event(
+        'onErrorDialogRequested',
+        second,
+        requestId: 'second',
+        error: error,
+      );
+      await event(
+        'onErrorDialogRequested',
+        first,
+        requestId: 'first',
+        error: error,
+      );
+      expect(called, ['second', 'first']);
+      expect(commands.map((call) => call.arguments), [
+        {
+          'requestId': 'second',
+          'outcome': {'type': 'useDefault'},
+        },
+        {
+          'requestId': 'first',
+          'outcome': {'type': 'suppress'},
+        },
+      ]);
+    },
+  );
+
+  test(
+    'per-call overrides and failures leave the registered factory intact',
+    () async {
+      var globalCalls = 0;
+      RevenueCatUI.setErrorDialogFactory((_) {
+        globalCalls++;
+        return const CheckpointErrorDialogOutcome.suppress();
+      });
+      final override = start(
+        factory: (_) => const CheckpointErrorDialogOutcome.useDefault(),
+      );
+      final failedOverride = start(factory: (_) => throw StateError('boom'));
+      final inherited = start();
+      expect(starts.map((call) => call.arguments['hasErrorDialogFactory']), [
+        true,
+        true,
+        true,
+      ]);
+
+      await event('onErrorDialogRequested', override, error: error);
+      await event('onErrorDialogRequested', failedOverride, error: error);
+      expect(globalCalls, 0);
+      expect(commands.map((call) => call.arguments['outcome']), [
+        {'type': 'useDefault'},
+        {'type': 'useDefault'},
+      ]);
+      await event('onErrorDialogRequested', inherited, error: error);
+      expect(globalCalls, 1);
+      expect(commands.last.arguments['outcome'], {'type': 'suppress'});
+    },
+  );
+
   test('uses typed async error factory and maps primary button title',
       () async {
     CheckpointError? received;
@@ -301,16 +384,23 @@ void main() {
   test('removal while factory is pending prevents a late resolution', () async {
     final response = Completer<CheckpointErrorDialogOutcome>();
     final invoked = Completer<void>();
-    final id = start(factory: (_) {
-      invoked.complete();
+    RevenueCatUI.setErrorDialogFactory((_) {
+      if (!invoked.isCompleted) invoked.complete();
       return response.future;
     });
+    final id = start();
     final pendingEvent = event('onErrorDialogRequested', id, error: error);
     await invoked.future;
     removers.single();
     response.complete(const CheckpointErrorDialogOutcome.suppress());
     await pendingEvent;
     expect(commands.map((c) => c.method), ['detachCheckpoint']);
+
+    await event('onErrorDialogRequested', id, requestId: 'late', error: error);
+    expect(commands.last.arguments, {
+      'requestId': 'late',
+      'outcome': {'type': 'useDefault'},
+    });
   });
 
   test('matches out-of-order error replies to requests in the same checkpoint',
