@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/RevenueCat/fastlane-plugin-revenuecat_internal
-  revision: 8c6b11696d4deab05d8435ac9f64f8850c08f01f
-  tag: v0.9.1
+  revision: ca0536f1343e8d5c44754bf6bcca757fff1e65fc
+  tag: v0.11.0
   specs:
-    fastlane-plugin-revenuecat_internal (0.9.1)
+    fastlane-plugin-revenuecat_internal (0.11.0)
       nokogiri
       rest-client
 
@@ -490,7 +490,7 @@ CHECKSUMS
   faraday-retry (2.4.0) sha256=7b79c48fb7e56526faf247b12d94a680071ff40c9fda7cf1ec1549439ad11ebe
   fastimage (2.4.3) sha256=304457e3c35bfdaefda3f1dacab2222a96b230b8ce6977b6b54748c1cc7ec539
   fastlane (2.243.0) sha256=33a17d4eb216a40f6b4ec85986e62e5bce5074b85ec51998b1085e1a8701c0a7
-  fastlane-plugin-revenuecat_internal (0.9.1)
+  fastlane-plugin-revenuecat_internal (0.11.0)
   fastlane-sirp (1.1.0) sha256=10bc94f9682efd8e1badfb31452a76dd8981f1f3a33717c765fde6d75b54d847
   ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
   ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
