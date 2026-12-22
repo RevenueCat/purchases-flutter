@@ -1,6 +1,6 @@
 name: purchases_store_galaxy_flutter
 description: "Samsung Galaxy Store support for purchases_flutter, RevenueCat's in-app purchases and subscriptions plugin."
-version: 12.5.0
+version: 12.6.0
 homepage: https://www.revenuecat.com/
 repository: https://github.com/RevenueCat/purchases-flutter
 issue_tracker: https://github.com/RevenueCat/purchases-flutter/issues
@@ -11,7 +11,7 @@ environment:
   flutter: ">=3.41.0"
 
 dependencies:
-  purchases_flutter: ^12.5.0
+  purchases_flutter: ^12.6.0
   flutter:
     sdk: flutter
 
