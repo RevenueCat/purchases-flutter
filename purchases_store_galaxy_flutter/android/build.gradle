@@ -1,5 +1,5 @@
 group 'com.revenuecat.purchases_store_galaxy_flutter'
-version '12.5.0'
+version '12.6.0'
 
 buildscript {
     ext.common_version = '22.2.0'
