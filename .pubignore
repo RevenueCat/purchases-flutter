@@ -9,6 +9,7 @@ Dangerfile
 Gemfile
 Gemfile.lock
 pubspec.lock
+pubspec.min-version.lock
 
 # Imported from .gitignore
 vendor

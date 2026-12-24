@@ -37,11 +37,13 @@
 /macos/purchases_flutter.podspec @RevenueCat/sdk
 /macos/purchases_flutter/Package.swift @RevenueCat/sdk
 /purchases_ui_flutter/pubspec.yaml @RevenueCat/sdk
+/purchases_ui_flutter/pubspec*.lock @RevenueCat/sdk
 /purchases_ui_flutter/CHANGELOG.md @RevenueCat/sdk
 /purchases_ui_flutter/android/build.gradle @RevenueCat/sdk
 /purchases_ui_flutter/*/purchases_ui_flutter.podspec @RevenueCat/sdk
 /purchases_ui_flutter/*/purchases_ui_flutter/Package.swift @RevenueCat/sdk
 /purchases_store_galaxy_flutter/pubspec.yaml @RevenueCat/sdk
+/purchases_store_galaxy_flutter/pubspec*.lock @RevenueCat/sdk
 /purchases_store_galaxy_flutter/CHANGELOG.md @RevenueCat/sdk
 /purchases_store_galaxy_flutter/android/build.gradle @RevenueCat/sdk
 
