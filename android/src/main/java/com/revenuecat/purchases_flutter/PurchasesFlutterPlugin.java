@@ -73,7 +73,7 @@ public class PurchasesFlutterPlugin implements FlutterPlugin, MethodCallHandler,
             "com.revenuecat.purchases_store_galaxy_flutter.PurchasesStoreGalaxyFlutterPlugin";
 
     private static final String PLATFORM_NAME = "flutter";
-    private static final String PLUGIN_VERSION = "12.6.0";
+    private static final String PLUGIN_VERSION = "12.6.1";
 
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
