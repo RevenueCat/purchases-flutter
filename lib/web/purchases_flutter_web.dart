@@ -277,13 +277,28 @@ class PurchasesFlutterPlugin {
 
   Future<Map<String, dynamic>> _purchasePackage(dynamic arguments) async {
     final packageIdentifier = arguments['packageIdentifier'] as String;
-    final options = {
+    final options = <String, dynamic>{
       'packageIdentifier': packageIdentifier,
       'currency': arguments['currency'],
       'presentedOfferingContext': arguments['presentedOfferingContext'],
       'customerEmail': arguments['customerEmail'],
     };
+    final productChangeInfo = _webProductChangeInfo(arguments);
+    if (productChangeInfo != null) {
+      options['productChangeInfo'] = productChangeInfo;
+    }
     return await _getMapFromInstanceMethod('purchasePackage', [options]);
+  }
+
+  Map<String, dynamic>? _webProductChangeInfo(dynamic arguments) {
+    if (arguments is! Map || !arguments.containsKey('webProductChangeInfo')) {
+      return null;
+    }
+    final raw = arguments['webProductChangeInfo'];
+    if (raw is! Map) {
+      return <String, dynamic>{};
+    }
+    return Map<String, dynamic>.from(raw);
   }
 
   Future<Map<String, dynamic>> _restorePurchases() async =>

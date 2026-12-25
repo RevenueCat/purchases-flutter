@@ -736,11 +736,16 @@ class Purchases {
       final methodName = isWinBackOfferPurchase
           ? 'purchasePackageWithWinBackOffer'
           : 'purchasePackage';
-      return await _invokeReturningPurchaseResult(methodName, {
+      final packageArgs = {
         ...purchaseArgs,
         'packageIdentifier': package.identifier,
         'currency': package.storeProduct.currencyCode,
-      });
+      };
+      if (kIsWeb && purchaseParams.webProductChangeInfo != null) {
+        packageArgs['webProductChangeInfo'] =
+            purchaseParams.webProductChangeInfo!.toChannelMap();
+      }
+      return await _invokeReturningPurchaseResult(methodName, packageArgs);
     } else if (storeProduct != null) {
       if (kIsWeb) {
         throw UnsupportedPlatformException();
