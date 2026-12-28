@@ -445,21 +445,21 @@ packages:
       path: "../.."
       relative: true
     source: path
-    version: "12.6.1"
+    version: "12.6.2"
   purchases_store_galaxy_flutter:
     dependency: "direct main"
     description:
       path: "../../purchases_store_galaxy_flutter"
       relative: true
     source: path
-    version: "12.6.1"
+    version: "12.6.2"
   purchases_ui_flutter:
     dependency: "direct main"
     description:
       path: "../../purchases_ui_flutter"
       relative: true
     source: path
-    version: "12.6.1"
+    version: "12.6.2"
   shelf:
     dependency: transitive
     description:

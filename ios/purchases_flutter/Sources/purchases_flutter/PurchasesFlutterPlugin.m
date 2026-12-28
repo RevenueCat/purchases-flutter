@@ -1116,7 +1116,7 @@ readyForPromotedProduct:(RCStoreProduct *)product
 }
 
 - (NSString *)platformFlavorVersion {
-    return @"12.6.1";
+    return @"12.6.2";
 }
 
 - (NSError *)createUnsupportedErrorWithDescription:(NSString *)description {

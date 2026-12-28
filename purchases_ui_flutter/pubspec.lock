@@ -158,7 +158,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "12.6.1"
+    version: "12.6.2"
   sky_engine:
     dependency: transitive
     description: flutter

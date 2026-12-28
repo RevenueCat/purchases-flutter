@@ -81,14 +81,14 @@ packages:
       path: "../.."
       relative: true
     source: path
-    version: "12.6.1"
+    version: "12.6.2"
   purchases_ui_flutter:
     dependency: "direct main"
     description:
       path: "../../purchases_ui_flutter"
       relative: true
     source: path
-    version: "12.6.1"
+    version: "12.6.2"
   sky_engine:
     dependency: transitive
     description: flutter
