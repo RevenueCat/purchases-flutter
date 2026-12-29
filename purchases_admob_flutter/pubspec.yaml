@@ -11,7 +11,7 @@ environment:
 
 dependencies:
   purchases_flutter: ^12.6.2
-  google_mobile_ads: ^8.0.0
+  google_mobile_ads: ">=8.0.0 <10.0.0"
   flutter:
     sdk: flutter
 

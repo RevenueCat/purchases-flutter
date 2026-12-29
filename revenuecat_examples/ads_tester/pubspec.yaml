@@ -39,7 +39,7 @@ dependencies:
     path: ../../
   purchases_admob_flutter:
     path: ../../purchases_admob_flutter
-  google_mobile_ads: ^8.0.0
+  google_mobile_ads: ^9.2.0
 
 dependency_overrides:
   purchases_flutter:
