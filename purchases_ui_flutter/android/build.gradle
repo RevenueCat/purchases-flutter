@@ -3,7 +3,7 @@ version '12.6.2'
 
 buildscript {
     ext.kotlin_version = '2.2.21'
-    ext.common_version = '22.4.0'
+    ext.common_version = '22.5.0'
     repositories {
         google()
         mavenCentral()
