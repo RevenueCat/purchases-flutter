@@ -6,6 +6,7 @@ import 'promotional_offer.dart';
 import 'store_product_change.dart';
 import 'store_product_wrapper.dart';
 import 'subscription_option_wrapper.dart';
+import 'web_billing_product_change.dart';
 import 'win_back_offer.dart';
 
 /// Parameters for making a purchase.
@@ -20,6 +21,7 @@ class PurchaseParams {
   final PromotionalOffer? promotionalOffer;
   final WinBackOffer? winBackOffer;
   final String? customerEmail;
+  final WebBillingProductChangeInfo? webProductChangeInfo;
 
   const PurchaseParams._(
     this.package,
@@ -31,6 +33,7 @@ class PurchaseParams {
     this.promotionalOffer,
     this.winBackOffer,
     this.customerEmail,
+    this.webProductChangeInfo,
   );
 
   /// Creates purchase parameters for a package.
@@ -61,6 +64,10 @@ class PurchaseParams {
   /// [customerEmail] Web only. The email of the user. If undefined, RevenueCat
   /// will ask the customer for their email.
   ///
+  /// [webProductChangeInfo] Web Billing only. Changes the customer's current
+  /// Web Billing or Stripe subscription to this package. Ignored on other
+  /// platforms. Play [productChangeInfo] is not used for this.
+  ///
   const PurchaseParams.package(
     Package package, {
     StoreProductChangeInfo? productChangeInfo,
@@ -70,6 +77,7 @@ class PurchaseParams {
     PromotionalOffer? promotionalOffer,
     WinBackOffer? winBackOffer,
     String? customerEmail,
+    WebBillingProductChangeInfo? webProductChangeInfo,
   }) : this._(
           package,
           null,
@@ -80,6 +88,7 @@ class PurchaseParams {
           promotionalOffer,
           winBackOffer,
           customerEmail,
+          webProductChangeInfo,
         );
 
   /// Creates purchase parameters for a store product.
@@ -111,6 +120,9 @@ class PurchaseParams {
   /// [customerEmail] Web only. The email of the user. If undefined, RevenueCat
   /// will ask the customer for their email.
   ///
+  /// [webProductChangeInfo] Web Billing only. Store product purchases are not
+  /// supported on web, so this value is ignored.
+  ///
   const PurchaseParams.storeProduct(
     StoreProduct storeProduct, {
     StoreProductChangeInfo? productChangeInfo,
@@ -120,6 +132,7 @@ class PurchaseParams {
     PromotionalOffer? promotionalOffer,
     WinBackOffer? winBackOffer,
     String? customerEmail,
+    WebBillingProductChangeInfo? webProductChangeInfo,
   }) : this._(
           null,
           storeProduct,
@@ -130,6 +143,7 @@ class PurchaseParams {
           promotionalOffer,
           winBackOffer,
           customerEmail,
+          webProductChangeInfo,
         );
 
   /// Creates purchase parameters for a subscription option. Google Play-only.
@@ -152,6 +166,9 @@ class PurchaseParams {
   /// [customerEmail] Web only. The email of the user. If undefined, RevenueCat
   /// will ask the customer for their email.
   ///
+  /// [webProductChangeInfo] Web Billing only. Subscription options are
+  /// Google Play purchases, so this value is ignored.
+  ///
   const PurchaseParams.subscriptionOption(
     SubscriptionOption subscriptionOption, {
     StoreProductChangeInfo? productChangeInfo,
@@ -159,6 +176,7 @@ class PurchaseParams {
     GoogleProductChangeInfo? googleProductChangeInfo,
     bool? googleIsPersonalizedPrice,
     String? customerEmail,
+    WebBillingProductChangeInfo? webProductChangeInfo,
   }) : this._(
           null,
           null,
@@ -169,5 +187,6 @@ class PurchaseParams {
           null,
           null,
           customerEmail,
+          webProductChangeInfo,
         );
 }

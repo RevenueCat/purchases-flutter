@@ -58,6 +58,7 @@ export 'models/verification_result.dart';
 export 'models/verified_reward.dart';
 export 'models/virtual_currencies.dart';
 export 'models/virtual_currency.dart';
+export 'models/web_billing_product_change.dart';
 export 'models/web_purchase_redemption.dart';
 export 'models/web_purchase_redemption_result.dart';
 export 'models/win_back_offer.dart';

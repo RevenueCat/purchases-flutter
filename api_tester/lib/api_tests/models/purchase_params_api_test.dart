@@ -13,6 +13,7 @@ class _PurchaseParamsApiTest {
     PromotionalOffer? promotionalOffer,
     WinBackOffer? winBackOffer,
     String? customerEmail,
+    WebBillingProductChangeInfo? webProductChangeInfo,
   ) {
     PurchaseParams purchaseParams = PurchaseParams.package(
       package,
@@ -50,6 +51,7 @@ class _PurchaseParamsApiTest {
       promotionalOffer: promotionalOffer,
       winBackOffer: winBackOffer,
       customerEmail: customerEmail,
+      webProductChangeInfo: webProductChangeInfo,
     );
   }
 
@@ -61,6 +63,7 @@ class _PurchaseParamsApiTest {
     PromotionalOffer? promotionalOffer,
     WinBackOffer? winBackOffer,
     String? customerEmail,
+    WebBillingProductChangeInfo? webProductChangeInfo,
   ) {
     PurchaseParams purchaseParams = PurchaseParams.storeProduct(
       storeProduct,
@@ -98,6 +101,7 @@ class _PurchaseParamsApiTest {
       promotionalOffer: promotionalOffer,
       winBackOffer: winBackOffer,
       customerEmail: customerEmail,
+      webProductChangeInfo: webProductChangeInfo,
     );
   }
 
@@ -107,6 +111,7 @@ class _PurchaseParamsApiTest {
     GoogleProductChangeInfo? googleProductChangeInfo,
     bool? googleIsPersonalizedPrice,
     String? customerEmail,
+    WebBillingProductChangeInfo? webProductChangeInfo,
   ) {
     PurchaseParams purchaseParams = PurchaseParams.subscriptionOption(
       subscriptionOption,
@@ -129,6 +134,7 @@ class _PurchaseParamsApiTest {
       googleProductChangeInfo: googleProductChangeInfo,
       googleIsPersonalizedPrice: googleIsPersonalizedPrice,
       customerEmail: customerEmail,
+      webProductChangeInfo: webProductChangeInfo,
     );
   }
 
@@ -144,5 +150,7 @@ class _PurchaseParamsApiTest {
     PromotionalOffer? promotionalOffer = purchaseParams.promotionalOffer;
     WinBackOffer? winBackOffer = purchaseParams.winBackOffer;
     String? customerEmail = purchaseParams.customerEmail;
+    WebBillingProductChangeInfo? webProductChangeInfo =
+        purchaseParams.webProductChangeInfo;
   }
 }
